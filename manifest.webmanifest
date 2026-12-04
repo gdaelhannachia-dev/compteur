@@ -1,7 +1,7 @@
 {
   "name": "GDA El Hannachia — Eau",
   "short_name": "GDA Eau",
-  "description": "Suivi de la consommation d'eau — مجمع التنمية الفلاحية بالحناشية",
+  "description": "Suivi de la consommation d'eau potable — مجمع التنمية الفلاحية بالحناشية",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

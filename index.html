@@ -363,6 +363,45 @@ html[dir=rtl] input[type=number]{text-align:end}
 .sync-puce.s-ok{color:#9be3a9} .sync-puce.s-attente{color:#f3cf6b} .sync-puce.s-erreur{color:#ff9d94} .sync-puce.s-envoi{color:#cfe5ec;animation:pulse 1s infinite alternate}
 @keyframes pulse{from{opacity:.4}to{opacity:1}}
 .topact{display:flex;align-items:center;gap:8px}
+
+/* liste des abonnés en fiches */
+.filtres{display:flex;flex-direction:column;gap:10px;margin-bottom:12px;padding:14px}
+.filtres .search{max-width:none;width:100%}
+.frow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.flab{font-size:12.5px;color:var(--ink3);min-width:90px}
+.resume-liste{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 2px 10px;color:var(--ink2);font-size:13.5px}
+.abgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.abcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;border-inline-start:4px solid var(--ok)}
+.abcard.inactif{border-inline-start-color:#a99ad0;background:#fbfafd}
+.ab-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ab-nom{cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0}
+.ab-nom b{font-size:16px}
+.ab-nom:hover b{color:var(--brand2)}
+.ab-lect{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#f6f9f7;border-radius:8px;padding:8px}
+.ab-lect span,.ab-pay span{display:block;font-size:11.5px;color:var(--ink3)}
+.ab-lect b{font-size:13.5px;font-variant-numeric:tabular-nums}
+.ab-pay{display:flex;justify-content:space-between;align-items:center;border-radius:8px;padding:8px 10px}
+.ab-pay.dette{background:var(--badbg)} .ab-pay.dette b{color:var(--bad);font-size:16px}
+.ab-pay.ok{background:var(--okbg)} .ab-pay.ok b{color:var(--ok)} .ab-pay.ok span{color:var(--ok);font-size:13px}
+.ab-act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chart .bar-r.enc{fill:#1f7a4d} .chart .bar-r.dette{fill:#b3261e} .chart .bar-r.fact{fill:#c4951f}
+@media(max-width:720px){ .abgrid{grid-template-columns:1fr} .flab{min-width:auto;width:100%} .mainnav{grid-template-columns:repeat(6,1fr)!important} .mainnav button span{font-size:9.5px} }
+
+/* rapport pour le comptable */
+.fact.rapport .rp-per{font-size:12px;color:#5a6a71;margin:10px 0 12px}
+.fact .rp-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.fact .rp-kpi div{border:1px solid #d6dfe3;border-radius:6px;padding:8px 10px}
+.fact .rp-kpi span{display:block;font-size:10.5px;color:#7a8a90}
+.fact .rp-kpi b{font-size:15px;font-variant-numeric:tabular-nums}
+.fact .rp-kpi .neg b{color:#b3261e}
+.fact .tr .rp-tot td{font-weight:700;border-top:1.5px solid #1d4a2a;background:#f3f7f4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.fact .rp-fin td:last-child{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fact .rp-fin .rp-sub td{font-weight:700;border-top:1px solid #b9c7cd}
+.fact .rp-fin .rp-dont td{color:#6a7a80;font-size:11.5px}
+.fact .rp-fin .rp-big td{font-weight:800;font-size:14px;background:#1d4a2a;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.fact .rp-sign div{width:30%}
+.fact .rp-det td,.fact .rp-det th{padding:4px 6px;font-size:11px}
+@media(max-width:720px){.fact .rp-kpi{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -385,7 +424,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
 /* ---------------- langues ---------------- */
-const AR = {", auquel s'ajoute une dette résiduelle de {x}": "، يُضاف إليه دين متبقٍّ قدره {x}", "Abonné": "المنخرط", "Abonné ajouté": "تمت إضافة المنخرط", "Abonné bloqué.": "تم إيقاف المنخرط.", "Abonné débloqué.": "تم رفع الإيقاف عن المنخرط.", "Abonné modifié.": "تم تعديل المنخرط.", "Abonné supprimé.": "تم حذف المنخرط.", "Abonnés": "المنخرطون", "Abonnés (CSV)": "المنخرطون (CSV)", "Actif": "ناشط", "Action": "الإجراء", "Adresse": "العنوان", "Ajouter une tranche": "إضافة شريحة", "Ancien index": "المؤشر القديم", "Annuler": "إلغاء", "Annuler ce paiement ?": "إلغاء هذا الدفع؟", "Annuler tous les paiements de cette facture ?": "إلغاء كل الدفوعات المسجلة على هذه الفاتورة؟", "Après paiement": "بعد الدفع", "Astuce : touche Entrée pour passer à la ligne suivante. Pour un abonné sans index initial, la première valeur saisie devient son index initial (sans facture).": "ملاحظة: اضغط Entrée للانتقال إلى السطر الموالي. بالنسبة للمنخرط الذي ليس له مؤشر أولي، تصبح أول قيمة مُدخلة مؤشره الأولي (دون فاتورة).", "Au-delà de {v}": "أكثر من {v}", "Aucun abonné ne correspond.": "لا يوجد منخرط مطابق.", "Aucun abonné pour le moment.": "لا يوجد منخرطون حاليا.", "Aucun blocage.": "لا يوجد إيقاف.", "Aucun code PIN n'est défini.": "لم يتم تحديد رمز سري.", "Aucun paiement.": "لا توجد دفوعات.", "Aucun résultat.": "لا توجد نتائج.", "Aucune facture": "لا فواتير", "Aucune facture.": "لا توجد فواتير.", "Aucune sauvegarde effectuée.": "لم تُنجز أي نسخة احتياطية.", "Aucune somme due.": "لا يوجد مبلغ مستحق.", "Autre": "أخرى", "Bienvenue": "مرحبا", "Blocage": "إيقاف", "Bloquer": "إيقاف", "Bloquer l'abonné": "إيقاف المنخرط", "Bloqué": "موقوف", "Bloqués": "الموقوفون", "Cachet et signature du GDA": "ختم وإمضاء المجمع", "Cette action efface TOUTES les données de cet appareil. Tapez EFFACER pour confirmer.": "هذا الإجراء يمسح كل المعطيات من هذا الجهاز. اكتب «مسح» للتأكيد.", "Cette facture est déjà entièrement payée.": "هذه الفاتورة خالصة بالكامل.", "Chèque": "صك", "Code PIN administrateur": "الرمز السري للمسؤول", "Code PIN administrateur (optionnel)": "الرمز السري للمسؤول (اختياري)", "Code PIN défini.": "تم تحديد الرمز السري.", "Code PIN incorrect.": "الرمز السري غير صحيح.", "Code PIN supprimé.": "تم حذف الرمز السري.", "Commencer": "ابدأ", "Commentaire": "ملاحظة", "Compte": "الحساب", "Compte actuellement bloqué — régularisation requise.": "الحساب موقوف حاليا — يجب تسوية الوضعية.", "Compte bloqué depuis le {d}": "الحساب موقوف منذ {d}", "Compteur": "العداد", "Compteur / Lieu": "العداد / المكان", "Configuration enregistrée. Ajoutez maintenant vos abonnés.": "تم حفظ الإعدادات. أضف الآن المنخرطين.", "Configuration initiale de l'application de suivi de l'eau": "الإعداد الأولي لتطبيق متابعة الماء", "Confirmer": "تأكيد", "Confirmer le blocage": "تأكيد الإيقاف", "Confirmer le code PIN": "تأكيد الرمز السري", "Conso.": "الاستهلاك", "Consommation": "الاستهلاك", "Consommation d'eau": "استهلاك الماء", "Consommation totale": "الاستهلاك الجملي", "Date": "التاريخ", "Date d'émission": "تاريخ الإصدار", "Date de l'index initial": "تاريخ المؤشر الأولي", "Date du relevé": "تاريخ القراءة", "De {a} à {b}": "من {a} إلى {b}", "Demande de l'abonné": "بطلب من المنخرط", "Dernier relevé": "آخر قراءة", "Dernière facture": "آخر فاتورة", "Dernière sauvegarde": "آخر نسخة احتياطية", "Dernière sauvegarde le {d}.": "آخر نسخة احتياطية بتاريخ {d}.", "Dette résiduelle": "الدين المتبقي", "Dette résiduelle reportée": "الدين المتبقي المرحّل", "Deux tranches ont le même seuil.": "شريحتان لهما نفس الحد.", "Devise": "العملة", "Déblocage": "رفع الإيقاف", "Débloquer": "رفع الإيقاف", "Débloquer l'abonné": "رفع الإيقاف عن المنخرط", "Définir le PIN": "تحديد الرمز السري", "Déjà payé": "المدفوع", "Déjà payé sur cette facture": "المدفوع من هذه الفاتورة", "Délai de paiement (jours)": "أجل الدفع (بالأيام)", "Effacer toutes les données…": "مسح كل المعطيات…", "En retard": "متأخرة", "Encaisser": "استخلاص", "Encaisser sur la dette totale": "الاستخلاص من الدين الجملي", "Encaisser un paiement": "استخلاص مبلغ", "Enregistrer": "حفظ", "Enregistrer : {f} facture(s), {i} index initial(aux)": "حفظ: {f} فاتورة، {i} مؤشر أولي", "Enregistrer les tarifs": "حفظ التعريفات", "Erreur": "خطأ", "Erreur d'enregistrement": "خطأ في الحفظ", "Espèces": "نقدا", "Exemples": "أمثلة", "Exporter (CSV)": "تصدير (CSV)", "FACTURE": "فاتورة", "FEUILLE DE RELEVÉ": "كشف العدادات", "FICHE ABONNÉ": "بطاقة منخرط", "Facture": "الفاتورة", "Facture du mois": "فاتورة الشهر", "Facture supprimée.": "تم حذف الفاتورة.", "Factures": "الفواتير", "Factures (CSV)": "الفواتير (CSV)", "Facturé": "المفوتر", "Fermer": "إغلاق", "Feuille": "الكشف", "Fiche": "البطاقة", "Fichier non reconnu": "ملف غير معروف", "Fraude / branchement illicite": "تحيّل / ربط غير قانوني", "Groupement": "المجمع", "Groupement, tarifs, sécurité et sauvegardes": "المجمع، التعريفات، الأمان والنسخ الاحتياطية", "Générer la facture": "إصدار الفاتورة", "Générer les factures": "إصدار الفواتير", "Historique de consommation": "سجل الاستهلاك", "Historique des blocages": "سجل الإيقافات", "Impayés": "عدم الخلاص", "Impossible : cet abonné a des factures. Bloquez-le plutôt.": "غير ممكن: لهذا المنخرط فواتير. يمكنك إيقافه بدلا من ذلك.", "Imprimer": "طباعة", "Imprimer ces factures": "طباعة هذه الفواتير", "Imprimer la feuille de relevé": "طباعة كشف العدادات", "Imprimer la fiche": "طباعة البطاقة", "Imprimer la sélection ({n})": "طباعة المختار ({n})", "Imputé": "المخصوم", "Index": "المؤشر", "Index actuel": "المؤشر الحالي", "Index initial": "المؤشر الأولي", "Index initial du compteur": "المؤشر الأولي للعداد", "Index initial enregistré.": "تم حفظ المؤشر الأولي.", "Index initial invalide.": "المؤشر الأولي غير صالح.", "Index invalide.": "المؤشر غير صالح.", "Indiquez la période facturée.": "حدّد الفترة المفوترة.", "Informations enregistrées.": "تم حفظ المعلومات.", "L'abonné a aussi une dette sur d'autres factures. Total dû : {x}": "للمنخرط أيضا دين على فواتير أخرى. المبلغ الجملي المستحق: {x}", "L'index initial ne peut plus être modifié car des factures existent déjà.": "لا يمكن تعديل المؤشر الأولي لوجود فواتير.", "La date du relevé est antérieure au dernier relevé de certains abonnés.": "تاريخ القراءة سابق لآخر قراءة لبعض المنخرطين.", "Laissez vide si le compteur n'a pas encore été relevé : l'index initial sera saisi au premier relevé.": "اتركه فارغا إن لم تتم قراءة العداد بعد: سيُسجَّل المؤشر الأولي عند أول قراءة.", "Langue de l'application": "لغة التطبيق", "Le PIN doit comporter au moins 4 caractères.": "يجب أن يتكون الرمز السري من 4 أحرف على الأقل.", "Le PIN protège l'accès sur cet appareil. Laissez vide pour ne pas en utiliser.": "يحمي الرمز السري الدخول على هذا الجهاز. اتركه فارغا إن لم ترد استعماله.", "Le blocage est temporaire : l'abonné reste dans le registre avec tout son historique et peut être débloqué à tout moment.": "الإيقاف مؤقت: يبقى المنخرط في السجل بكامل تاريخه ويمكن رفع الإيقاف في أي وقت.", "Le groupement": "المجمع", "Le montant dépasse le reste dû.": "المبلغ يتجاوز الباقي المستحق.", "Le montant dépasse le total dû ({x}).": "المبلغ يتجاوز الجملي المستحق ({x}).", "Le montant encaissé est imputé automatiquement sur la dette la plus ancienne, puis sur les factures suivantes.": "يُخصم المبلغ المستخلص آليا من الدين الأقدم ثم من الفواتير الموالية.", "Le nom est obligatoire.": "الاسم واللقب إجباري.", "Le nouvel index est inférieur à l'ancien": "المؤشر الجديد أقل من القديم", "Le reste dû sera enregistré comme encaissé : la facture passera à « Payée ».": "سيُسجَّل الباقي كمبلغ مستخلص: تصبح الفاتورة «خالصة».", "Les deux codes PIN ne correspondent pas.": "الرمزان السريان غير متطابقين.", "Les données sont enregistrées dans ce navigateur. Faites une sauvegarde régulière (clé USB, e-mail, Google Drive) : elle permet aussi de transférer l'application sur un autre ordinateur.": "المعطيات محفوظة في هذا المتصفح. قم بنسخة احتياطية بانتظام (مفتاح USB، بريد إلكتروني، Google Drive): تسمح أيضا بنقل التطبيق إلى حاسوب آخر.", "Les nouveaux tarifs s'appliquent aux prochaines factures. Les factures déjà émises gardent leurs prix.": "تُطبَّق التعريفات الجديدة على الفواتير القادمة. الفواتير الصادرة تحتفظ بأسعارها.", "Les paiements sont imputés en priorité sur la dette la plus ancienne.": "تُخصم الدفوعات أولا من الدين الأقدم.", "Lieu / parcelle": "المكان / القطعة", "Lieu / parcelle / adresse": "المكان / القطعة / العنوان", "Mandat postal": "حوالة بريدية", "Merci de régler votre facture avant le {d} auprès du bureau du groupement. Tout retard de paiement peut entraîner la suspension de l'alimentation en eau.": "يرجى خلاص الفاتورة قبل {d} بمكتب المجمع. كل تأخير في الخلاص قد يؤدي إلى قطع التزويد بالماء.", "Mode": "طريقة الدفع", "Mode de calcul": "طريقة الاحتساب", "Modifier": "تعديل", "Modifier l'abonné": "تعديل المنخرط", "Mois": "الشهر", "Montant": "المبلغ", "Montant de la facture du mois arrêté à la somme de {x}": "حُدّد مبلغ فاتورة الشهر بـ {x}", "Montant encaissé": "المبلغ المستخلص", "Montant invalide.": "مبلغ غير صالح.", "Motif": "السبب", "Motif / commentaire": "السبب / ملاحظة", "NET À PAYER": "الصافي للدفع", "Net à payer": "الصافي للدفع", "Nom et prénom": "الاسم و اللقب", "Nom officiel (arabe)": "الاسم الرسمي (بالعربية)", "Nom officiel (français)": "الاسم الرسمي (بالفرنسية)", "Nom, numéro, téléphone, compteur…": "الاسم، الرقم، الهاتف، العداد…", "Non payé": "غير خالص", "Non payée": "غير خالصة", "Non payées": "غير خالصة", "Nouveau PIN": "رمز سري جديد", "Nouveau relevé": "قراءة جديدة", "Nouveau statut": "الوضعية الجديدة", "Nouvel abonné": "منخرط جديد", "Nouvel index": "المؤشر الجديد", "N°": "ع/ر", "N° de compteur": "رقم العداد", "N° facture": "رقم الفاتورة", "N° facture ou abonné…": "رقم الفاتورة أو المنخرط…", "Observations": "ملاحظات", "Ouvrir": "دخول", "Paiement annulé.": "تم إلغاء الدفع.", "Paiements": "الدفوعات", "Paiements enregistrés": "الدفوعات المسجلة", "Par palier — au-delà du seuil, tout le volume au prix supérieur": "حسب الشريحة — بعد تجاوز الحد، كامل الكمية بالسعر الأعلى", "Paramètres": "الإعدادات", "Partiellement payé": "خالص جزئيا", "Partiellement payée": "خالصة جزئيا", "Partiellement payées": "خالصة جزئيا", "Payé": "المدفوع", "Payée": "خالصة", "Payées": "خالصة", "Pensez à sauvegarder vos données.": "لا تنس حفظ نسخة احتياطية من معطياتك.", "Pour un paiement total, choisissez « Payée ».": "للخلاص الكامل، اختر «خالصة».", "Prix invalide.": "سعر غير صالح.", "Prix unitaire": "السعر الفردي", "Progressif — seul le volume au-delà du seuil au prix supérieur": "تصاعدي — الكمية الزائدة عن الحد فقط بالسعر الأعلى", "Période": "الفترة", "Période facturée": "الفترة المفوترة", "Rechercher un abonné…": "البحث عن منخرط…", "Redevance fixe": "معلوم قار", "Redevance fixe par facture": "معلوم قار لكل فاتورة", "Releveur : nom et signature": "القارئ: الاسم والإمضاء", "Relevé": "القراءة", "Relevés": "قراءة العدادات", "Remarques": "ملاحظات", "Remplacer les données actuelles par cette sauvegarde ({a} abonnés, {f} factures) ?": "تعويض المعطيات الحالية بهذه النسخة ({a} منخرط، {f} فاتورة)؟", "Restaurer une sauvegarde…": "استرجاع نسخة احتياطية…", "Reste": "الباقي", "Reste dû": "الباقي المستحق", "Reste à recouvrer": "الباقي للاستخلاص", "Référence / commentaire": "المرجع / ملاحظة", "Saisie des relevés": "إدخال قراءات العدادات", "Saisir des relevés": "إدخال القراءات", "Saisir l'index initial": "إدخال المؤشر الأولي", "Saisissez le nouvel index lu sur chaque compteur : une facture est générée pour chaque ligne remplie.": "أدخل المؤشر الجديد المقروء على كل عداد: تصدر فاتورة لكل سطر مُعبّأ.", "Saisissez le nouvel index pour voir le montant.": "أدخل المؤشر الجديد لرؤية المبلغ.", "Saisissez un montant inférieur à {x}.": "أدخل مبلغا أقل من {x}.", "Sauvegarde des données": "حفظ المعطيات", "Sauvegarde restaurée.": "تم استرجاع النسخة الاحتياطية.", "Sauvegarde téléchargée.": "تم تنزيل النسخة الاحتياطية.", "Sauvegarder maintenant": "حفظ الآن", "Seuil": "الحد", "Seuil invalide.": "حد غير صالح.", "Signature de l'abonné": "إمضاء المنخرط", "Situation": "الوضعية", "Situation des paiements au {d}": "وضعية الخلاص بتاريخ {d}", "Statut": "الوضعية", "Statut / paiement": "الوضعية / الخلاص", "Statut de la facture {n}": "وضعية الفاتورة {n}", "Statut mis à jour": "تم تحيين الوضعية", "Suggérer le blocage à partir de (factures en retard)": "اقتراح الإيقاف ابتداء من (عدد الفواتير المتأخرة)", "Supprimer": "حذف", "Supprimer cette facture ? (uniquement pour corriger une erreur de saisie)": "حذف هذه الفاتورة؟ (فقط لإصلاح خطأ في الإدخال)", "Supprimer définitivement cet abonné ?": "حذف هذا المنخرط نهائيا؟", "Supprimer la facture": "حذف الفاتورة", "Supprimer le PIN": "حذف الرمز السري", "Supprimer le code PIN ?": "حذف الرمز السري؟", "Sécurité": "الأمان", "Tableau de bord": "لوحة القيادة", "Talon — Facture": "القسيمة — الفاتورة", "Tarification par palier : lorsque la consommation dépasse le seuil, la totalité du volume est facturée au prix supérieur.": "التعريفة حسب الشريحة: عند تجاوز الاستهلاك للحد، تُفوتر كامل الكمية بالسعر الأعلى.", "Tarification progressive : chaque tranche de volume est facturée à son prix.": "تعريفة تصاعدية: تُفوتر كل شريحة بسعرها.", "Tarifs de l'eau": "تعريفات الماء", "Tarifs enregistrés.": "تم حفظ التعريفات.", "Total": "المجموع", "Total de la dette résiduelle": "مجموع الدين المتبقي", "Total dû": "الجملي المستحق", "Total encaissé": "جملة المستخلص", "Total facturé": "جملة المفوتر", "Total payé": "جملة المدفوع", "Total à payer": "الجملي للدفع", "Tous": "الكل", "Tous les paiements enregistrés sur cette facture seront annulés et elle repassera à « Non payée ».": "ستُلغى كل الدفوعات المسجلة على هذه الفاتورة وتعود «غير خالصة».", "Toutes": "الكل", "Toutes les feuilles": "كل الكشوفات", "Toutes les périodes": "كل الفترات", "Tranche": "الشريحة", "Tranche de consommation": "شريحة الاستهلاك", "Travaux / panne": "أشغال / عطب", "Tél.": "الهاتف", "Télécharger une sauvegarde": "تنزيل نسخة احتياطية", "Téléphone": "الهاتف", "Un code PIN est actif sur cet appareil.": "يوجد رمز سري مفعّل على هذا الجهاز.", "Une facture existe déjà pour cette période. Continuer ?": "توجد فاتورة لهذه الفترة. المواصلة؟", "Valeur lue sur le compteur au moment de la mise en service. La première facture partira de cet index.": "القيمة المقروءة على العداد عند بداية الاستعمال. أول فاتورة تنطلق من هذا المؤشر.", "Verrouiller": "قفل", "Virement": "تحويل", "Volume": "الكمية", "Vous avez déjà un fichier de sauvegarde (par exemple la liste des abonnés) ?": "هل لديك ملف نسخة احتياطية (مثلا قائمة المنخرطين)؟", "Vous pouvez débloquer quand même (ex. accord de paiement).": "يمكنك رفع الإيقاف رغم ذلك (مثلا اتفاق على الخلاص).", "appliqué": "مطبّق", "au-delà": "ما فوق", "aucun relevé": "لا توجد قراءة", "blocage suggéré": "إيقاف مقترح", "bloqué depuis le {d}": "موقوف منذ {d}", "document généré le {d}": "وثيقة صادرة بتاريخ {d}", "déjà facturé": "مفوتر سابقا", "en retard": "متأخرة", "index < ancien": "المؤشر < القديم", "jamais": "أبدا", "montants restant dus sur les factures précédentes": "المبالغ المتبقية من الفواتير السابقة", "sans facture": "دون فاتورة", "tarif majoré": "سعر مرتفع", "{a} actifs · {b} bloqués": "{a} ناشط · {b} موقوف", "{f} facture(s) générée(s), {i} index initial(aux) enregistré(s).": "صدرت {f} فاتورة، وسُجّل {i} مؤشر أولي.", "{m} encaissé(s), réparti(s) sur {n} facture(s). Reste dû : {r}": "تم استخلاص {m} موزعة على {n} فاتورة. الباقي المستحق: {r}", "{n} abonné(s) avec {s} factures ou plus en retard": "{n} منخرط لهم {s} فواتير متأخرة أو أكثر", "{n} abonné(s) enregistré(s)": "{n} منخرط مسجّل", "{n} abonné(s) ont déjà une facture pour « {p} ». Continuer quand même ?": "لـ {n} منخرط فاتورة سابقة لفترة «{p}». المواصلة رغم ذلك؟", "{n} abonné(s) sans index initial : il sera enregistré lors du premier relevé.": "{n} منخرط دون مؤشر أولي: سيُسجَّل عند أول قراءة.", "{n} facture(s) au total": "{n} فاتورة في المجموع", "{n} facture(s) générée(s).": "صدرت {n} فاتورة.", "{n} factures": "{n} فاتورة", "{n} factures en retard": "{n} فاتورة متأخرة", "{n} ligne(s) saisie(s)": "{n} سطر مُدخل", "{p} % du facturé": "{p} % من المفوتر", "À jour": "خالص", "À payer avant le": "يُدفع قبل", "à définir": "يُحدَّد", "à saisir": "يُدخَل", "Ajoutez l'application à l'écran d'accueil : elle s'ouvrira en plein écran et fonctionnera même sans internet.": "أضف التطبيق إلى الشاشة الرئيسية: سيُفتح بملء الشاشة ويعمل حتى دون إنترنت.", "Liste": "قائمة", "Un par un": "واحدا بواحد", "Sur iPhone : ouvrez cette page dans Safari, touchez le bouton Partager, puis « Sur l'écran d'accueil ».": "على iPhone: افتح هذه الصفحة في Safari، اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».", "Sur Android : ouvrez cette page dans Chrome, menu ⋮ puis « Installer l'application » (ou « Ajouter à l'écran d'accueil »).": "على Android: افتح هذه الصفحة في Chrome، القائمة ⋮ ثم «تثبيت التطبيق» (أو «إضافة إلى الشاشة الرئيسية»).", "Suivant": "التالي", "Précédent": "السابق", "Installer l'application": "تثبيت التطبيق", "Application installée.": "تم تثبيت التطبيق.", "Partager la sauvegarde": "مشاركة النسخة الاحتياطية", "L'application est installée sur cet appareil.": "التطبيق مثبّت على هذا الجهاز.", "Les index saisis restent en mémoire même si vous fermez l'application. Touchez le bouton vert pour les enregistrer.": "تبقى المؤشرات المُدخلة محفوظة حتى لو أغلقت التطبيق. اضغط على الزر الأخضر لتسجيلها.", "Aucun abonné n'est enregistré dans cette application.": "لا يوجد أي منخرط مسجّل في هذا التطبيق.", "Chargez la liste des abonnés (fichier liste-abonnes-hannachia.json) ou ajoutez-les un par un. Sur iPhone, l'application installée a sa propre mémoire : la liste doit être chargée depuis l'application installée.": "حمّل قائمة المنخرطين (ملف liste-abonnes-hannachia.json) أو أضفهم واحدا بواحد. على iPhone، للتطبيق المثبّت ذاكرة خاصة به: يجب تحميل القائمة من داخل التطبيق المثبّت.", "{n} index saisi(s) mais pas encore enregistré(s).": "{n} مؤشر مُدخل لم يُسجَّل بعد.", "Terminer et enregistrer": "إتمام وتسجيل", "Réponse invalide : vérifiez l'URL et le déploiement (accès : Tout le monde).": "ردّ غير صالح: تحقّق من الرابط ومن النشر (الوصول: الجميع).", "Clé secrète incorrecte.": "المفتاح السري غير صحيح.", "Synchronisation en cours…": "المزامنة جارية…", "Pas de connexion internet : les données seront envoyées automatiquement plus tard.": "لا يوجد اتصال بالإنترنت: سيتم إرسال المعطيات آليا لاحقا.", "Données envoyées vers l'archive en ligne.": "تم إرسال المعطيات إلى الأرشيف على الإنترنت.", "Erreur de synchronisation": "خطأ في المزامنة", "Archive en ligne à jour": "الأرشيف على الإنترنت محيّن", "Modifications en attente d'envoi": "تعديلات في انتظار الإرسال", "Envoi en cours…": "الإرسال جارٍ…", "Archive en ligne non configurée": "الأرشيف على الإنترنت غير مُعدّ", "Non configurée : les données restent uniquement sur cet appareil.": "غير مُعدّ: تبقى المعطيات على هذا الجهاز فقط.", "Dernier envoi réussi": "آخر إرسال ناجح", "Archive en ligne (Google Sheets)": "الأرشيف على الإنترنت (Google Sheets)", "Les données sont envoyées automatiquement vers une feuille Google après chaque modification. Si vous changez de téléphone, vous pouvez tout récupérer.": "تُرسَل المعطيات آليا إلى جدول Google بعد كل تعديل. إذا غيّرت الهاتف يمكنك استرجاع كل شيء.", "Adresse de l'application Web (URL …/exec)": "رابط تطبيق الويب (…/exec)", "Clé secrète": "المفتاح السري", "Tester la connexion": "اختبار الاتصال", "Envoyer maintenant": "إرسال الآن", "Récupérer depuis l'archive": "الاسترجاع من الأرشيف", "Désactiver": "تعطيل", "L'adresse doit commencer par https://script.google.com/": "يجب أن يبدأ الرابط بـ https://script.google.com/", "Saisissez la clé secrète.": "أدخل المفتاح السري.", "Pas de connexion internet.": "لا يوجد اتصال بالإنترنت.", "Connexion réussie": "تم الاتصال بنجاح", "Échec de la connexion": "فشل الاتصال", "L'archive contient déjà des données ({a} abonnés, {f} factures). Les récupérer sur ce téléphone ? (Annuler = envoyer les données de ce téléphone vers l'archive)": "الأرشيف يحتوي على معطيات ({a} منخرط، {f} فاتورة). استرجاعها على هذا الهاتف؟ (إلغاء = إرسال معطيات هذا الهاتف إلى الأرشيف)", "Données récupérées depuis l'archive.": "تم استرجاع المعطيات من الأرشيف.", "L'archive est vide.": "الأرشيف فارغ.", "Remplacer les données de ce téléphone par celles de l'archive ({a} abonnés, {f} factures) ?": "تعويض معطيات هذا الهاتف بمعطيات الأرشيف ({a} منخرط، {f} فاتورة)؟", "Désactiver l'archive en ligne sur ce téléphone ? (les données en ligne ne sont pas effacées)": "تعطيل الأرشيف على هذا الهاتف؟ (لا تُحذف المعطيات على الإنترنت)", "Vos données sont déjà dans une archive en ligne (nouveau téléphone) ?": "معطياتك موجودة في أرشيف على الإنترنت (هاتف جديد)؟", "Gérer l'archive": "إدارة الأرشيف", "Configurer l'archive en ligne": "إعداد الأرشيف على الإنترنت", "Gestion de l'eau potable": "التصرف في الماء الصالح للشرب", "Aucun abonné à envoyer. Utilisez « Récupérer depuis l'archive ».": "لا يوجد منخرطون للإرسال. استعمل «الاسترجاع من الأرشيف»."};
+const AR = {", auquel s'ajoute une dette résiduelle de {x}": "، يُضاف إليه دين متبقٍّ قدره {x}", "Abonné": "المنخرط", "Abonné ajouté": "تمت إضافة المنخرط", "Abonné bloqué.": "تم إيقاف المنخرط.", "Abonné débloqué.": "تم رفع الإيقاف عن المنخرط.", "Abonné modifié.": "تم تعديل المنخرط.", "Abonné supprimé.": "تم حذف المنخرط.", "Abonnés": "المنخرطون", "Abonnés (CSV)": "المنخرطون (CSV)", "Actif": "نشط", "Action": "الإجراء", "Adresse": "العنوان", "Ajouter une tranche": "إضافة شريحة", "Ancien index": "المؤشر القديم", "Annuler": "إلغاء", "Annuler ce paiement ?": "إلغاء هذا الدفع؟", "Annuler tous les paiements de cette facture ?": "إلغاء كل الدفوعات المسجلة على هذه الفاتورة؟", "Après paiement": "بعد الدفع", "Astuce : touche Entrée pour passer à la ligne suivante. Pour un abonné sans index initial, la première valeur saisie devient son index initial (sans facture).": "ملاحظة: اضغط Entrée للانتقال إلى السطر الموالي. بالنسبة للمنخرط الذي ليس له مؤشر أولي، تصبح أول قيمة مُدخلة مؤشره الأولي (دون فاتورة).", "Au-delà de {v}": "أكثر من {v}", "Aucun abonné ne correspond.": "لا يوجد منخرط مطابق.", "Aucun abonné pour le moment.": "لا يوجد منخرطون حاليا.", "Aucun blocage.": "لا يوجد إيقاف.", "Aucun code PIN n'est défini.": "لم يتم تحديد رمز سري.", "Aucun paiement.": "لا توجد دفوعات.", "Aucun résultat.": "لا توجد نتائج.", "Aucune facture": "لا فواتير", "Aucune facture.": "لا توجد فواتير.", "Aucune sauvegarde effectuée.": "لم تُنجز أي نسخة احتياطية.", "Aucune somme due.": "لا يوجد مبلغ مستحق.", "Autre": "أخرى", "Bienvenue": "مرحبا", "Blocage": "إيقاف", "Bloquer": "إيقاف", "Bloquer l'abonné": "إيقاف المنخرط", "Bloqué": "موقوف", "Bloqués": "الموقوفون", "Cachet et signature du GDA": "ختم وإمضاء المجمع", "Cette action efface TOUTES les données de cet appareil. Tapez EFFACER pour confirmer.": "هذا الإجراء يمسح كل المعطيات من هذا الجهاز. اكتب «مسح» للتأكيد.", "Cette facture est déjà entièrement payée.": "هذه الفاتورة خالصة بالكامل.", "Chèque": "صك", "Code PIN administrateur": "الرمز السري للمسؤول", "Code PIN administrateur (optionnel)": "الرمز السري للمسؤول (اختياري)", "Code PIN défini.": "تم تحديد الرمز السري.", "Code PIN incorrect.": "الرمز السري غير صحيح.", "Code PIN supprimé.": "تم حذف الرمز السري.", "Commencer": "ابدأ", "Commentaire": "ملاحظة", "Compte": "الحساب", "Compte actuellement bloqué — régularisation requise.": "الحساب موقوف حاليا — يجب تسوية الوضعية.", "Compte bloqué depuis le {d}": "الحساب موقوف منذ {d}", "Compteur": "العداد", "Compteur / Lieu": "العداد / المكان", "Configuration enregistrée. Ajoutez maintenant vos abonnés.": "تم حفظ الإعدادات. أضف الآن المنخرطين.", "Configuration initiale de l'application de suivi de l'eau": "الإعداد الأولي لتطبيق متابعة الماء", "Confirmer": "تأكيد", "Confirmer le blocage": "تأكيد الإيقاف", "Confirmer le code PIN": "تأكيد الرمز السري", "Conso.": "الاستهلاك", "Consommation": "الاستهلاك", "Consommation d'eau": "استهلاك الماء", "Consommation totale": "الاستهلاك الجملي", "Date": "التاريخ", "Date d'émission": "تاريخ الإصدار", "Date de l'index initial": "تاريخ المؤشر الأولي", "Date du relevé": "تاريخ القراءة", "De {a} à {b}": "من {a} إلى {b}", "Demande de l'abonné": "بطلب من المنخرط", "Dernier relevé": "آخر قراءة", "Dernière facture": "آخر فاتورة", "Dernière sauvegarde": "آخر نسخة احتياطية", "Dernière sauvegarde le {d}.": "آخر نسخة احتياطية بتاريخ {d}.", "Dette résiduelle": "الدين المتبقي", "Dette résiduelle reportée": "الدين المتبقي المرحّل", "Deux tranches ont le même seuil.": "شريحتان لهما نفس الحد.", "Devise": "العملة", "Déblocage": "رفع الإيقاف", "Débloquer": "رفع الإيقاف", "Débloquer l'abonné": "رفع الإيقاف عن المنخرط", "Définir le PIN": "تحديد الرمز السري", "Déjà payé": "المدفوع", "Déjà payé sur cette facture": "المدفوع من هذه الفاتورة", "Délai de paiement (jours)": "أجل الدفع (بالأيام)", "Effacer toutes les données…": "مسح كل المعطيات…", "En retard": "متأخرة", "Encaisser": "استخلاص", "Encaisser sur la dette totale": "الاستخلاص من الدين الجملي", "Encaisser un paiement": "استخلاص مبلغ", "Enregistrer": "حفظ", "Enregistrer : {f} facture(s), {i} index initial(aux)": "حفظ: {f} فاتورة، {i} مؤشر أولي", "Enregistrer les tarifs": "حفظ التعريفات", "Erreur": "خطأ", "Erreur d'enregistrement": "خطأ في الحفظ", "Espèces": "نقدا", "Exemples": "أمثلة", "Exporter (CSV)": "تصدير (CSV)", "FACTURE": "فاتورة", "FEUILLE DE RELEVÉ": "كشف العدادات", "FICHE ABONNÉ": "بطاقة منخرط", "Facture": "الفاتورة", "Facture du mois": "فاتورة الشهر", "Facture supprimée.": "تم حذف الفاتورة.", "Factures": "الفواتير", "Factures (CSV)": "الفواتير (CSV)", "Facturé": "المفوتر", "Fermer": "إغلاق", "Feuille": "الكشف", "Fiche": "البطاقة", "Fichier non reconnu": "ملف غير معروف", "Fraude / branchement illicite": "تحيّل / ربط غير قانوني", "Groupement": "المجمع", "Groupement, tarifs, sécurité et sauvegardes": "المجمع، التعريفات، الأمان والنسخ الاحتياطية", "Générer la facture": "إصدار الفاتورة", "Générer les factures": "إصدار الفواتير", "Historique de consommation": "سجل الاستهلاك", "Historique des blocages": "سجل الإيقافات", "Impayés": "عدم الخلاص", "Impossible : cet abonné a des factures. Bloquez-le plutôt.": "غير ممكن: لهذا المنخرط فواتير. يمكنك إيقافه بدلا من ذلك.", "Imprimer": "طباعة", "Imprimer ces factures": "طباعة هذه الفواتير", "Imprimer la feuille de relevé": "طباعة كشف العدادات", "Imprimer la fiche": "طباعة البطاقة", "Imprimer la sélection ({n})": "طباعة المختار ({n})", "Imputé": "المخصوم", "Index": "المؤشر", "Index actuel": "المؤشر الحالي", "Index initial": "المؤشر الأولي", "Index initial du compteur": "المؤشر الأولي للعداد", "Index initial enregistré.": "تم حفظ المؤشر الأولي.", "Index initial invalide.": "المؤشر الأولي غير صالح.", "Index invalide.": "المؤشر غير صالح.", "Indiquez la période facturée.": "حدّد الفترة المفوترة.", "Informations enregistrées.": "تم حفظ المعلومات.", "L'abonné a aussi une dette sur d'autres factures. Total dû : {x}": "للمنخرط أيضا دين على فواتير أخرى. المبلغ الجملي المستحق: {x}", "L'index initial ne peut plus être modifié car des factures existent déjà.": "لا يمكن تعديل المؤشر الأولي لوجود فواتير.", "La date du relevé est antérieure au dernier relevé de certains abonnés.": "تاريخ القراءة سابق لآخر قراءة لبعض المنخرطين.", "Laissez vide si le compteur n'a pas encore été relevé : l'index initial sera saisi au premier relevé.": "اتركه فارغا إن لم تتم قراءة العداد بعد: سيُسجَّل المؤشر الأولي عند أول قراءة.", "Langue de l'application": "لغة التطبيق", "Le PIN doit comporter au moins 4 caractères.": "يجب أن يتكون الرمز السري من 4 أحرف على الأقل.", "Le PIN protège l'accès sur cet appareil. Laissez vide pour ne pas en utiliser.": "يحمي الرمز السري الدخول على هذا الجهاز. اتركه فارغا إن لم ترد استعماله.", "Le blocage est temporaire : l'abonné reste dans le registre avec tout son historique et peut être débloqué à tout moment.": "الإيقاف مؤقت: يبقى المنخرط في السجل بكامل تاريخه ويمكن رفع الإيقاف في أي وقت.", "Le groupement": "المجمع", "Le montant dépasse le reste dû.": "المبلغ يتجاوز الباقي المستحق.", "Le montant dépasse le total dû ({x}).": "المبلغ يتجاوز الجملي المستحق ({x}).", "Le montant encaissé est imputé automatiquement sur la dette la plus ancienne, puis sur les factures suivantes.": "يُخصم المبلغ المستخلص آليا من الدين الأقدم ثم من الفواتير الموالية.", "Le nom est obligatoire.": "الاسم واللقب إجباري.", "Le nouvel index est inférieur à l'ancien": "المؤشر الجديد أقل من القديم", "Le reste dû sera enregistré comme encaissé : la facture passera à « Payée ».": "سيُسجَّل الباقي كمبلغ مستخلص: تصبح الفاتورة «خالصة».", "Les deux codes PIN ne correspondent pas.": "الرمزان السريان غير متطابقين.", "Les données sont enregistrées dans ce navigateur. Faites une sauvegarde régulière (clé USB, e-mail, Google Drive) : elle permet aussi de transférer l'application sur un autre ordinateur.": "المعطيات محفوظة في هذا المتصفح. قم بنسخة احتياطية بانتظام (مفتاح USB، بريد إلكتروني، Google Drive): تسمح أيضا بنقل التطبيق إلى حاسوب آخر.", "Les nouveaux tarifs s'appliquent aux prochaines factures. Les factures déjà émises gardent leurs prix.": "تُطبَّق التعريفات الجديدة على الفواتير القادمة. الفواتير الصادرة تحتفظ بأسعارها.", "Les paiements sont imputés en priorité sur la dette la plus ancienne.": "تُخصم الدفوعات أولا من الدين الأقدم.", "Lieu / parcelle": "المكان / القطعة", "Lieu / parcelle / adresse": "المكان / القطعة / العنوان", "Mandat postal": "حوالة بريدية", "Merci de régler votre facture avant le {d} auprès du bureau du groupement. Tout retard de paiement peut entraîner la suspension de l'alimentation en eau.": "يرجى خلاص الفاتورة قبل {d} بمكتب المجمع. كل تأخير في الخلاص قد يؤدي إلى قطع التزويد بالماء.", "Mode": "طريقة الدفع", "Mode de calcul": "طريقة الاحتساب", "Modifier": "تعديل", "Modifier l'abonné": "تعديل المنخرط", "Mois": "الشهر", "Montant": "المبلغ", "Montant de la facture du mois arrêté à la somme de {x}": "حُدّد مبلغ فاتورة الشهر بـ {x}", "Montant encaissé": "المبلغ المستخلص", "Montant invalide.": "مبلغ غير صالح.", "Motif": "السبب", "Motif / commentaire": "السبب / ملاحظة", "NET À PAYER": "الصافي للدفع", "Net à payer": "الصافي للدفع", "Nom et prénom": "الاسم و اللقب", "Nom officiel (arabe)": "الاسم الرسمي (بالعربية)", "Nom officiel (français)": "الاسم الرسمي (بالفرنسية)", "Nom, numéro, téléphone, compteur…": "الاسم، الرقم، الهاتف، العداد…", "Non payé": "غير خالص", "Non payée": "غير خالصة", "Non payées": "غير خالصة", "Nouveau PIN": "رمز سري جديد", "Nouveau relevé": "قراءة جديدة", "Nouveau statut": "الوضعية الجديدة", "Nouvel abonné": "منخرط جديد", "Nouvel index": "المؤشر الجديد", "N°": "ع/ر", "N° de compteur": "رقم العداد", "N° facture": "رقم الفاتورة", "N° facture ou abonné…": "رقم الفاتورة أو المنخرط…", "Observations": "ملاحظات", "Ouvrir": "دخول", "Paiement annulé.": "تم إلغاء الدفع.", "Paiements": "الدفوعات", "Paiements enregistrés": "الدفوعات المسجلة", "Par palier — au-delà du seuil, tout le volume au prix supérieur": "حسب الشريحة — بعد تجاوز الحد، كامل الكمية بالسعر الأعلى", "Paramètres": "الإعدادات", "Partiellement payé": "خالص جزئيا", "Partiellement payée": "خالصة جزئيا", "Partiellement payées": "خالصة جزئيا", "Payé": "المدفوع", "Payée": "خالصة", "Payées": "خالصة", "Pensez à sauvegarder vos données.": "لا تنس حفظ نسخة احتياطية من معطياتك.", "Pour un paiement total, choisissez « Payée ».": "للخلاص الكامل، اختر «خالصة».", "Prix invalide.": "سعر غير صالح.", "Prix unitaire": "السعر الفردي", "Progressif — seul le volume au-delà du seuil au prix supérieur": "تصاعدي — الكمية الزائدة عن الحد فقط بالسعر الأعلى", "Période": "الفترة", "Période facturée": "الفترة المفوترة", "Rechercher un abonné…": "البحث عن منخرط…", "Redevance fixe": "معلوم قار", "Redevance fixe par facture": "معلوم قار لكل فاتورة", "Releveur : nom et signature": "القارئ: الاسم والإمضاء", "Relevé": "القراءة", "Relevés": "قراءة العدادات", "Remarques": "ملاحظات", "Remplacer les données actuelles par cette sauvegarde ({a} abonnés, {f} factures) ?": "تعويض المعطيات الحالية بهذه النسخة ({a} منخرط، {f} فاتورة)؟", "Restaurer une sauvegarde…": "استرجاع نسخة احتياطية…", "Reste": "الباقي", "Reste dû": "الباقي المستحق", "Reste à recouvrer": "الباقي للاستخلاص", "Référence / commentaire": "المرجع / ملاحظة", "Saisie des relevés": "إدخال قراءات العدادات", "Saisir des relevés": "إدخال القراءات", "Saisir l'index initial": "إدخال المؤشر الأولي", "Saisissez le nouvel index lu sur chaque compteur : une facture est générée pour chaque ligne remplie.": "أدخل المؤشر الجديد المقروء على كل عداد: تصدر فاتورة لكل سطر مُعبّأ.", "Saisissez le nouvel index pour voir le montant.": "أدخل المؤشر الجديد لرؤية المبلغ.", "Saisissez un montant inférieur à {x}.": "أدخل مبلغا أقل من {x}.", "Sauvegarde des données": "حفظ المعطيات", "Sauvegarde restaurée.": "تم استرجاع النسخة الاحتياطية.", "Sauvegarde téléchargée.": "تم تنزيل النسخة الاحتياطية.", "Sauvegarder maintenant": "حفظ الآن", "Seuil": "الحد", "Seuil invalide.": "حد غير صالح.", "Signature de l'abonné": "إمضاء المنخرط", "Situation": "الوضعية", "Situation des paiements au {d}": "وضعية الخلاص بتاريخ {d}", "Statut": "الوضعية", "Statut / paiement": "الوضعية / الخلاص", "Statut de la facture {n}": "وضعية الفاتورة {n}", "Statut mis à jour": "تم تحيين الوضعية", "Suggérer le blocage à partir de (factures en retard)": "اقتراح الإيقاف ابتداء من (عدد الفواتير المتأخرة)", "Supprimer": "حذف", "Supprimer cette facture ? (uniquement pour corriger une erreur de saisie)": "حذف هذه الفاتورة؟ (فقط لإصلاح خطأ في الإدخال)", "Supprimer définitivement cet abonné ?": "حذف هذا المنخرط نهائيا؟", "Supprimer la facture": "حذف الفاتورة", "Supprimer le PIN": "حذف الرمز السري", "Supprimer le code PIN ?": "حذف الرمز السري؟", "Sécurité": "الأمان", "Tableau de bord": "لوحة القيادة", "Talon — Facture": "القسيمة — الفاتورة", "Tarification par palier : lorsque la consommation dépasse le seuil, la totalité du volume est facturée au prix supérieur.": "التعريفة حسب الشريحة: عند تجاوز الاستهلاك للحد، تُفوتر كامل الكمية بالسعر الأعلى.", "Tarification progressive : chaque tranche de volume est facturée à son prix.": "تعريفة تصاعدية: تُفوتر كل شريحة بسعرها.", "Tarifs de l'eau": "تعريفات الماء", "Tarifs enregistrés.": "تم حفظ التعريفات.", "Total": "المجموع", "Total de la dette résiduelle": "مجموع الدين المتبقي", "Total dû": "الجملي المستحق", "Total encaissé": "جملة المستخلص", "Total facturé": "جملة المفوتر", "Total payé": "جملة المدفوع", "Total à payer": "الجملي للدفع", "Tous": "الكل", "Tous les paiements enregistrés sur cette facture seront annulés et elle repassera à « Non payée ».": "ستُلغى كل الدفوعات المسجلة على هذه الفاتورة وتعود «غير خالصة».", "Toutes": "الكل", "Toutes les feuilles": "كل الكشوفات", "Toutes les périodes": "كل الفترات", "Tranche": "الشريحة", "Tranche de consommation": "شريحة الاستهلاك", "Travaux / panne": "أشغال / عطب", "Tél.": "الهاتف", "Télécharger une sauvegarde": "تنزيل نسخة احتياطية", "Téléphone": "الهاتف", "Un code PIN est actif sur cet appareil.": "يوجد رمز سري مفعّل على هذا الجهاز.", "Une facture existe déjà pour cette période. Continuer ?": "توجد فاتورة لهذه الفترة. المواصلة؟", "Valeur lue sur le compteur au moment de la mise en service. La première facture partira de cet index.": "القيمة المقروءة على العداد عند بداية الاستعمال. أول فاتورة تنطلق من هذا المؤشر.", "Verrouiller": "قفل", "Virement": "تحويل", "Volume": "الكمية", "Vous avez déjà un fichier de sauvegarde (par exemple la liste des abonnés) ?": "هل لديك ملف نسخة احتياطية (مثلا قائمة المنخرطين)؟", "Vous pouvez débloquer quand même (ex. accord de paiement).": "يمكنك رفع الإيقاف رغم ذلك (مثلا اتفاق على الخلاص).", "appliqué": "مطبّق", "au-delà": "ما فوق", "aucun relevé": "لا توجد قراءة", "blocage suggéré": "إيقاف مقترح", "bloqué depuis le {d}": "موقوف منذ {d}", "document généré le {d}": "وثيقة صادرة بتاريخ {d}", "déjà facturé": "مفوتر سابقا", "en retard": "متأخرة", "index < ancien": "المؤشر < القديم", "jamais": "أبدا", "montants restant dus sur les factures précédentes": "المبالغ المتبقية من الفواتير السابقة", "sans facture": "دون فاتورة", "tarif majoré": "سعر مرتفع", "{a} actifs · {b} bloqués": "{a} ناشط · {b} موقوف", "{f} facture(s) générée(s), {i} index initial(aux) enregistré(s).": "صدرت {f} فاتورة، وسُجّل {i} مؤشر أولي.", "{m} encaissé(s), réparti(s) sur {n} facture(s). Reste dû : {r}": "تم استخلاص {m} موزعة على {n} فاتورة. الباقي المستحق: {r}", "{n} abonné(s) avec {s} factures ou plus en retard": "{n} منخرط لهم {s} فواتير متأخرة أو أكثر", "{n} abonné(s) enregistré(s)": "{n} منخرط مسجّل", "{n} abonné(s) ont déjà une facture pour « {p} ». Continuer quand même ?": "لـ {n} منخرط فاتورة سابقة لفترة «{p}». المواصلة رغم ذلك؟", "{n} abonné(s) sans index initial : il sera enregistré lors du premier relevé.": "{n} منخرط دون مؤشر أولي: سيُسجَّل عند أول قراءة.", "{n} facture(s) au total": "{n} فاتورة في المجموع", "{n} facture(s) générée(s).": "صدرت {n} فاتورة.", "{n} factures": "{n} فاتورة", "{n} factures en retard": "{n} فاتورة متأخرة", "{n} ligne(s) saisie(s)": "{n} سطر مُدخل", "{p} % du facturé": "{p} % من المفوتر", "À jour": "خالص", "À payer avant le": "يُدفع قبل", "à définir": "يُحدَّد", "à saisir": "يُدخَل", "Ajoutez l'application à l'écran d'accueil : elle s'ouvrira en plein écran et fonctionnera même sans internet.": "أضف التطبيق إلى الشاشة الرئيسية: سيُفتح بملء الشاشة ويعمل حتى دون إنترنت.", "Liste": "قائمة", "Un par un": "واحدا بواحد", "Sur iPhone : ouvrez cette page dans Safari, touchez le bouton Partager, puis « Sur l'écran d'accueil ».": "على iPhone: افتح هذه الصفحة في Safari، اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».", "Sur Android : ouvrez cette page dans Chrome, menu ⋮ puis « Installer l'application » (ou « Ajouter à l'écran d'accueil »).": "على Android: افتح هذه الصفحة في Chrome، القائمة ⋮ ثم «تثبيت التطبيق» (أو «إضافة إلى الشاشة الرئيسية»).", "Suivant": "التالي", "Précédent": "السابق", "Installer l'application": "تثبيت التطبيق", "Application installée.": "تم تثبيت التطبيق.", "Partager la sauvegarde": "مشاركة النسخة الاحتياطية", "L'application est installée sur cet appareil.": "التطبيق مثبّت على هذا الجهاز.", "Les index saisis restent en mémoire même si vous fermez l'application. Touchez le bouton vert pour les enregistrer.": "تبقى المؤشرات المُدخلة محفوظة حتى لو أغلقت التطبيق. اضغط على الزر الأخضر لتسجيلها.", "Aucun abonné n'est enregistré dans cette application.": "لا يوجد أي منخرط مسجّل في هذا التطبيق.", "Chargez la liste des abonnés (fichier liste-abonnes-hannachia.json) ou ajoutez-les un par un. Sur iPhone, l'application installée a sa propre mémoire : la liste doit être chargée depuis l'application installée.": "حمّل قائمة المنخرطين (ملف liste-abonnes-hannachia.json) أو أضفهم واحدا بواحد. على iPhone، للتطبيق المثبّت ذاكرة خاصة به: يجب تحميل القائمة من داخل التطبيق المثبّت.", "{n} index saisi(s) mais pas encore enregistré(s).": "{n} مؤشر مُدخل لم يُسجَّل بعد.", "Terminer et enregistrer": "إتمام وتسجيل", "Réponse invalide : vérifiez l'URL et le déploiement (accès : Tout le monde).": "ردّ غير صالح: تحقّق من الرابط ومن النشر (الوصول: الجميع).", "Clé secrète incorrecte.": "المفتاح السري غير صحيح.", "Synchronisation en cours…": "المزامنة جارية…", "Pas de connexion internet : les données seront envoyées automatiquement plus tard.": "لا يوجد اتصال بالإنترنت: سيتم إرسال المعطيات آليا لاحقا.", "Données envoyées vers l'archive en ligne.": "تم إرسال المعطيات إلى الأرشيف على الإنترنت.", "Erreur de synchronisation": "خطأ في المزامنة", "Archive en ligne à jour": "الأرشيف على الإنترنت محيّن", "Modifications en attente d'envoi": "تعديلات في انتظار الإرسال", "Envoi en cours…": "الإرسال جارٍ…", "Archive en ligne non configurée": "الأرشيف على الإنترنت غير مُعدّ", "Non configurée : les données restent uniquement sur cet appareil.": "غير مُعدّ: تبقى المعطيات على هذا الجهاز فقط.", "Dernier envoi réussi": "آخر إرسال ناجح", "Archive en ligne (Google Sheets)": "الأرشيف على الإنترنت (Google Sheets)", "Les données sont envoyées automatiquement vers une feuille Google après chaque modification. Si vous changez de téléphone, vous pouvez tout récupérer.": "تُرسَل المعطيات آليا إلى جدول Google بعد كل تعديل. إذا غيّرت الهاتف يمكنك استرجاع كل شيء.", "Adresse de l'application Web (URL …/exec)": "رابط تطبيق الويب (…/exec)", "Clé secrète": "المفتاح السري", "Tester la connexion": "اختبار الاتصال", "Envoyer maintenant": "إرسال الآن", "Récupérer depuis l'archive": "الاسترجاع من الأرشيف", "Désactiver": "تعطيل", "L'adresse doit commencer par https://script.google.com/": "يجب أن يبدأ الرابط بـ https://script.google.com/", "Saisissez la clé secrète.": "أدخل المفتاح السري.", "Pas de connexion internet.": "لا يوجد اتصال بالإنترنت.", "Connexion réussie": "تم الاتصال بنجاح", "Échec de la connexion": "فشل الاتصال", "L'archive contient déjà des données ({a} abonnés, {f} factures). Les récupérer sur ce téléphone ? (Annuler = envoyer les données de ce téléphone vers l'archive)": "الأرشيف يحتوي على معطيات ({a} منخرط، {f} فاتورة). استرجاعها على هذا الهاتف؟ (إلغاء = إرسال معطيات هذا الهاتف إلى الأرشيف)", "Données récupérées depuis l'archive.": "تم استرجاع المعطيات من الأرشيف.", "L'archive est vide.": "الأرشيف فارغ.", "Remplacer les données de ce téléphone par celles de l'archive ({a} abonnés, {f} factures) ?": "تعويض معطيات هذا الهاتف بمعطيات الأرشيف ({a} منخرط، {f} فاتورة)؟", "Désactiver l'archive en ligne sur ce téléphone ? (les données en ligne ne sont pas effacées)": "تعطيل الأرشيف على هذا الهاتف؟ (لا تُحذف المعطيات على الإنترنت)", "Vos données sont déjà dans une archive en ligne (nouveau téléphone) ?": "معطياتك موجودة في أرشيف على الإنترنت (هاتف جديد)؟", "Gérer l'archive": "إدارة الأرشيف", "Configurer l'archive en ligne": "إعداد الأرشيف على الإنترنت", "Gestion de l'eau potable": "التصرف في الماء الصالح للشرب", "Aucun abonné à envoyer. Utilisez « Récupérer depuis l'archive ».": "لا يوجد منخرطون للإرسال. استعمل «الاسترجاع من الأرشيف».", "Abonnement": "الاشتراك", "Abonnement actuellement inactif.": "الاشتراك غير نشط حاليا.", "Abonnement désactivé.": "تم إيقاف الاشتراك.", "Abonnement inactif depuis le {d}": "الاشتراك غير نشط منذ {d}", "Abonnement réactivé.": "تمت إعادة تفعيل الاشتراك.", "Abonnements actifs": "الاشتراكات النشطة", "Abonnements inactifs": "الاشتراكات غير النشطة", "Actifs": "النشطون", "Annuel": "سنوي", "Aucune désactivation.": "لا يوجد إيقاف.", "Avec dette": "عليهم دين", "Confirmer la désactivation": "تأكيد الإيقاف", "Dernier index": "آخر مؤشر", "Dernière conso.": "آخر استهلاك", "Dette antérieure": "دين سابق", "Dette antérieure reprise de l'ancien registre au {d}.": "دين سابق منقول من السجل القديم بتاريخ {d}.", "Dette résiduelle (fin de période)": "الدين المتبقي (آخر الفترة)", "Dette résiduelle actuelle": "الدين المتبقي الحالي", "Dette totale": "مجموع الديون", "Désactivation": "إيقاف", "Désactiver l'abonnement": "إيقاف الاشتراك", "Encaissé": "المستخلص", "Historique des activations": "سجل التفعيل والإيقاف", "Inactif": "غير نشط", "Inactifs": "غير النشطين", "Index à la reprise": "المؤشر عند النقل", "L'abonnement inactif reste dans le registre avec tout son historique et peut être réactivé à tout moment.": "يبقى الاشتراك غير النشط في السجل بكامل تاريخه ويمكن إعادة تفعيله في أي وقت.", "Mensuel": "شهري", "Pas encore de relevé": "لا توجد قراءة بعد", "Payé — à jour": "خالص", "Premier relevé": "أول قراءة", "RELEVÉ DE DETTE": "كشف دين", "Rechercher par nom ou numéro…": "البحث بالاسم أو الرقم…", "Réactivation": "إعادة تفعيل", "Réactiver": "إعادة التفعيل", "Réactiver l'abonnement": "إعادة تفعيل الاشتراك", "Statistiques": "الإحصائيات", "Suggérer la désactivation à partir de (factures en retard)": "اقتراح الإيقاف ابتداء من (عدد الفواتير المتأخرة)", "Tous les abonnements": "كل الاشتراكات", "Vue annuelle": "عرض سنوي", "Vue mensuelle — {y}": "عرض شهري — {y}", "désactivation suggérée": "إيقاف مقترح", "inactif depuis le {d}": "غير نشط منذ {d}", "toutes années": "كل السنوات", "{a} actifs · {b} inactifs": "{a} نشط · {b} غير نشط", "{n} abonné(s) affiché(s)": "{n} منخرط معروض", "Rapport pour le comptable": "تقرير للمحاسب", "Résumé de la période : consommation par tranche, prix unitaires, montants facturés, encaissements et dette résiduelle.": "ملخص الفترة: الاستهلاك حسب الشريحة، الأسعار الفردية، المبالغ المفوترة، المستخلصات والدين المتبقي.", "Un mois": "شهر", "Une année": "سنة", "Période libre (du … au …)": "فترة حرة (من … إلى …)", "Année": "السنة", "Du": "من", "Au": "إلى", "Ajouter en annexe le détail par abonné": "إضافة ملحق بالتفاصيل حسب المنخرط", "Générer le rapport": "إعداد التقرير", "Année {y}": "سنة {y}", "Du {a} au {b}": "من {a} إلى {b}", "RAPPORT DE GESTION": "تقرير التصرف", "Eau potable — consommation, facturation et recouvrement": "الماء الصالح للشرب — الاستهلاك والفوترة والاستخلاص", "Période du {a} au {b}": "الفترة من {a} إلى {b}", "Édité le {d}": "حُرّر بتاريخ {d}", "Consommation et facturation par tranche": "الاستهلاك والفوترة حسب الشريحة", "Aucune facture sur la période.": "لا توجد فواتير في هذه الفترة.", "Situation financière": "الوضعية المالية", "Dette résiduelle au début de la période ({d})": "الدين المتبقي في بداية الفترة ({d})", "Dettes reprises de l'ancien registre": "ديون منقولة من السجل القديم", "Montant facturé sur la période": "المبلغ المفوتر خلال الفترة", "Total à recouvrer": "الجملي للاستخلاص", "Encaissements de la période": "مستخلصات الفترة", "dont factures de la période": "منها فواتير الفترة", "dont dettes antérieures": "منها ديون سابقة", "Dette résiduelle à la fin de la période ({d})": "الدين المتبقي في آخر الفترة ({d})", "Taux de recouvrement": "نسبة الاستخلاص", "Indicateurs": "مؤشرات", "Abonnés enregistrés": "المنخرطون المسجلون", "Abonnés facturés sur la période": "المنخرطون المفوترون خلال الفترة", "Factures émises": "الفواتير الصادرة", "Factures payées / partiellement payées / non payées": "فواتير خالصة / خالصة جزئيا / غير خالصة", "Consommation moyenne par facture": "معدّل الاستهلاك لكل فاتورة", "Le Président du GDA": "رئيس المجمع", "Le Trésorier": "أمين المال", "Le Comptable": "المحاسب", "ANNEXE": "ملحق", "Détail par abonné": "التفاصيل حسب المنخرط", "Période invalide.": "فترة غير صالحة.", "Changer la période": "تغيير الفترة", "Imprimer / PDF": "طباعة / PDF"};
 const MISSING = new Set();
 let LANG = 'fr';
 function t(k, v){
@@ -409,6 +448,7 @@ const ICO = {
   abonnes: '<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.6 0 4.4 1.5 5 4"/>',
   releves: '<circle cx="12" cy="13" r="8"/><path d="M12 13l3.5-3.5M8 13h.01M16 13h.01M12 9h.01"/>',
   factures: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  stats: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   parametres: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>'
 };
 const icon = k => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
@@ -611,7 +651,7 @@ function situationAb(a){
 }
 const SIT = { payee: ['À jour', 'ok'], partielle: ['Partiellement payé', 'warn'], impayee: ['Non payé', 'bad'], aucune: ['Aucune facture', 'mute'] };
 const badgeSit = a => { const [l, c] = SIT[situationAb(a)]; return `<span class="badge b-${c}">${t(l)}</span>`; };
-const badgeCompte = a => a.statut === 'bloque' ? `<span class="badge b-block">${t('Bloqué')}</span>` : `<span class="badge b-ok">${t('Actif')}</span>`;
+const badgeCompte = a => a.statut === 'bloque' ? `<span class="badge b-block">${t('Inactif')}</span>` : `<span class="badge b-ok">${t('Actif')}</span>`;
 const nbRetard = a => facturesDe(a.id).filter(enRetard).length;
 const feuilles = () => [...new Set(db.abonnes.map(a => a.feuille).filter(x => x != null && x !== ''))].sort((a, b) => a - b);
 
@@ -633,7 +673,7 @@ function creerFacture(a, nouvelIndex, dateReleve, periode){
 }
 
 /* ---------------- interface ---------------- */
-const state = { relMode: null, relPos: 0, view: 'tableau', ficheId: null, dashFilter: 'tous', dashQ: '', abQ: '', abFeuille: 'toutes', fStatut: 'tous', fPeriode: 'toutes', fQ: '', relPeriode: null, relDate: today(), relFeuille: 'toutes', relQ: '', relSaisie: {}, lastGenerated: [] };
+const state = { abUt: 'tous', abPay: 'tous', relUt: 'actif', statMode: 'mensuel', statAnnee: null, statMetrique: 'conso', relMode: null, relPos: 0, view: 'tableau', ficheId: null, dashFilter: 'tous', dashQ: '', abQ: '', abFeuille: 'toutes', fStatut: 'tous', fPeriode: 'toutes', fQ: '', relPeriode: null, relDate: today(), relFeuille: 'toutes', relQ: '', relSaisie: {}, lastGenerated: [] };
 let unlocked = sessionStorage.getItem(KEY + '_unlock') === '1';
 /* les index saisis mais pas encore enregistrés sont gardés même si l'application est fermée */
 const KEYB = KEY + '_brouillon';
@@ -647,8 +687,8 @@ function render(){
   if (state.relPeriode == null) state.relPeriode = moisCourant();
   if (!db.settings.initialise) return renderSetup();
   if (db.settings.pinHash && !unlocked) return renderLock();
-  const views = { tableau: viewTableau, abonnes: viewAbonnes, releves: viewReleves, factures: viewFactures, parametres: viewParametres, fiche: viewFiche };
-  const nav = [['tableau', 'Tableau de bord'], ['abonnes', 'Abonnés'], ['releves', 'Relevés'], ['factures', 'Factures'], ['parametres', 'Paramètres']];
+  const views = { stats: viewStats, tableau: viewTableau, abonnes: viewAbonnes, releves: viewReleves, factures: viewFactures, parametres: viewParametres, fiche: viewFiche };
+  const nav = [['tableau', 'Tableau de bord'], ['abonnes', 'Abonnés'], ['releves', 'Relevés'], ['factures', 'Factures'], ['stats', 'Statistiques'], ['parametres', 'Paramètres']];
   const cur = state.view === 'fiche' ? 'abonnes' : state.view;
   $('#app').innerHTML = `
   <header class="top"><div class="top-in">
@@ -810,24 +850,24 @@ function viewTableau(){
   keepFocus('#dash-q');
   return `
   <div class="head"><div><h1>${t('Tableau de bord')}</h1><p class="sub">${t('Situation des paiements au {d}', { d: fdate(today()) })}</p></div>
-  <div class="btns"><button class="btn" onclick="go('releves')">${t('Saisir des relevés')}</button><button class="btn pri" onclick="formAbonne()">+ ${t('Nouvel abonné')}</button></div></div>
+  <div class="btns"><button class="btn" onclick="formRapport()">📄 ${t('Rapport pour le comptable')}</button><button class="btn" onclick="go('releves')">${t('Saisir des relevés')}</button><button class="btn pri" onclick="formAbonne()">+ ${t('Nouvel abonné')}</button></div></div>
   ${vieux && ab.length ? `<div class="alert warn">💾 <b>${t('Pensez à sauvegarder vos données.')}</b> ${sauv ? t('Dernière sauvegarde le {d}.', { d: fdate(sauv) }) : t('Aucune sauvegarde effectuée.')} <button class="btn sm" style="margin-inline-start:8px" onclick="exporterJSON()">${t('Sauvegarder maintenant')}</button></div>` : ''}
   ${nbBrouillon() ? `<div class="alert warn">✎ ${t('{n} index saisi(s) mais pas encore enregistré(s).', { n: nbBrouillon() })} <button class="btn sm pri" onclick="go('releves')">${t('Terminer et enregistrer')}</button></div>` : ''}
   ${sansIdx ? `<div class="note">📋 ${t('{n} abonné(s) sans index initial : il sera enregistré lors du premier relevé.', { n: sansIdx })} <button class="btn sm" onclick="go('releves')">${t('Saisir des relevés')}</button></div>` : ''}
   <div class="grid stats">
-    <div class="stat"><div class="l">${t('Abonnés')}</div><div class="v">${ab.length}</div><div class="d">${t('{a} actifs · {b} bloqués', { a: ab.length - bloques, b: bloques })}</div></div>
+    <div class="stat"><div class="l">${t('Abonnés')}</div><div class="v">${ab.length}</div><div class="d">${t('{a} actifs · {b} inactifs', { a: ab.length - bloques, b: bloques })}</div></div>
     <div class="stat"><div class="l">${t('Total facturé')}</div><div class="v">${fmt3(totF)}</div><div class="d">${esc(dev())} · ${t('{n} factures', { n: fs.length })}</div></div>
     <div class="stat ok"><div class="l">${t('Total encaissé')}</div><div class="v">${fmt3(totP)}</div><div class="d">${t('{p} % du facturé', { p: totF ? Math.round(totP / totF * 100) : 0 })}</div></div>
     <div class="stat bad"><div class="l">${t('Reste à recouvrer')}</div><div class="v">${fmt3(totR)}</div><div class="d">${esc(dev())} · ${t('{n} factures en retard', { n: fs.filter(enRetard).length })}</div></div>
     <div class="stat"><div class="l">${t('Consommation')}</div><div class="v">${idxf(consoP)}<small style="font-size:14px;font-weight:500"> ${M3()}</small></div><div class="d">${derP ? esc(derP) : t('aucun relevé')}</div></div>
   </div>
-  ${sugg.length ? `<div class="alert"><b>⚠ ${t('{n} abonné(s) avec {s} factures ou plus en retard', { n: sugg.length, s: db.settings.seuilBlocage })}</b> — ${t('blocage suggéré')} :
-    <div class="btns" style="margin-top:8px">${sugg.map(a => `<span class="badge b-bad" style="padding:5px 6px">${esc(fullName(a))} · ${money(soldeAb(a.id))} <button class="btn sm" style="padding:2px 8px" onclick="formBlocage('${a.id}')">${t('Bloquer')}</button></span>`).join('')}</div></div>` : ''}
+  ${sugg.length ? `<div class="alert"><b>⚠ ${t('{n} abonné(s) avec {s} factures ou plus en retard', { n: sugg.length, s: db.settings.seuilBlocage })}</b> — ${t('désactivation suggérée')} :
+    <div class="btns" style="margin-top:8px">${sugg.map(a => `<span class="badge b-bad" style="padding:5px 6px">${esc(fullName(a))} · ${money(soldeAb(a.id))} <button class="btn sm" style="padding:2px 8px" onclick="formBlocage('${a.id}')">${t('Désactiver')}</button></span>`).join('')}</div></div>` : ''}
   <div class="bar">
-    <div class="chips">${[['tous', 'Tous'], ['payee', 'À jour'], ['partielle', 'Partiellement payé'], ['impayee', 'Non payé'], ['bloque', 'Bloqués']].map(([k, l]) => `<button class="chip ${state.dashFilter === k ? 'on' : ''}" onclick="state.dashFilter='${k}';render()">${t(l)}<span class="c">${counts[k]}</span></button>`).join('')}</div>
+    <div class="chips">${[['tous', 'Tous'], ['payee', 'À jour'], ['partielle', 'Partiellement payé'], ['impayee', 'Non payé'], ['bloque', 'Inactifs']].map(([k, l]) => `<button class="chip ${state.dashFilter === k ? 'on' : ''}" onclick="state.dashFilter='${k}';render()">${t(l)}<span class="c">${counts[k]}</span></button>`).join('')}</div>
     <input type="text" class="search" id="dash-q" placeholder="${t('Rechercher un abonné…')}" value="${esc(state.dashQ)}" oninput="state.dashQ=this.value;render()">
   </div>
-  <div class="tw"><table><thead><tr><th>${t('N°')}</th><th>${t('Abonné')}</th><th>${t('Compte')}</th><th>${t('Dernière facture')}</th><th class="n">${t('Facturé')}</th><th class="n">${t('Payé')}</th><th class="n">${t('Reste dû')}</th><th>${t('Situation')}</th><th></th></tr></thead><tbody>
+  <div class="tw"><table><thead><tr><th>${t('N°')}</th><th>${t('Abonné')}</th><th>${t('Abonnement')}</th><th>${t('Dernière facture')}</th><th class="n">${t('Facturé')}</th><th class="n">${t('Payé')}</th><th class="n">${t('Reste dû')}</th><th>${t('Situation')}</th><th></th></tr></thead><tbody>
   ${list.map(a => { const fsA = facturesDe(a.id); const last = fsA[fsA.length - 1]; const tf = fsA.reduce((s, f) => s + f.montant, 0), tp = fsA.reduce((s, f) => s + paye(f), 0), rd = soldeAb(a.id); return `<tr>
     <td class="num">${pad(a.numero)}</td><td><button class="link" onclick="go('fiche','${a.id}')">${nameCell(a)}</button></td><td>${badgeCompte(a)}</td>
     <td>${last ? esc(last.periode) + ' <span class="num">· ' + m3(last.consommation) + '</span>' : '<span class="num">—</span>'}</td>
@@ -836,24 +876,108 @@ function viewTableau(){
   </tbody></table></div>`;
 }
 
+/* ================= STATISTIQUES ================= */
+function periodesStats(){
+  const fs = db.factures, ps = fs.flatMap(f => f.paiements.map(p => p.date));
+  const ans = [...new Set([...fs.map(f => f.dateReleve.slice(0, 4)), ...ps.map(d => d.slice(0, 4)), String(new Date().getFullYear())])].sort();
+  return ans;
+}
+function calcStats(){
+  const fs = db.factures; const pays = fs.flatMap(f => f.paiements.map(p => ({ d: p.date, m: p.montant })));
+  const ligne = (deb, fin, label) => {
+    const fr = fs.filter(f => !estReprise(f) && f.dateReleve >= deb && f.dateReleve <= fin);
+    const conso = r3(fr.reduce((x, f) => x + f.consommation, 0)), fact = r3(fr.reduce((x, f) => x + f.montant, 0));
+    const enc = r3(pays.filter(p => p.d >= deb && p.d <= fin).reduce((x, p) => x + p.m, 0));
+    const dette = r3(Math.max(0, fs.filter(f => f.dateReleve <= fin).reduce((x, f) => x + f.montant, 0) - pays.filter(p => p.d <= fin).reduce((x, p) => x + p.m, 0)));
+    return { label, conso, fact, enc, dette, nb: fr.length, actifs: new Set(fr.map(f => f.abonneId)).size };
+  };
+  if (state.statMode === 'annuel') return periodesStats().map(y => ligne(y + '-01-01', y + '-12-31', y));
+  const y = state.statAnnee;
+  return MOIS[LANG].map((m, i) => { const mm = String(i + 1).padStart(2, '0'); return ligne(`${y}-${mm}-01`, `${y}-${mm}-31`, m); });
+}
+const METRIQUES = { conso: ['Consommation', v => m3(v)], fact: ['Facturé', v => money(v)], enc: ['Encaissé', v => money(v)], dette: ['Dette résiduelle', v => money(v)] };
+function viewStats(){
+  const ans = periodesStats(); if (!state.statAnnee || !ans.includes(state.statAnnee)) state.statAnnee = ans[ans.length - 1];
+  const rows = calcStats(); const met = state.statMetrique;
+  const tot = { conso: r3(rows.reduce((x, r) => x + r.conso, 0)), fact: r3(rows.reduce((x, r) => x + r.fact, 0)), enc: r3(rows.reduce((x, r) => x + r.enc, 0)) };
+  const detteAct = r3(db.factures.reduce((x, f) => x + reste(f), 0));
+  afterHooks.push(bindChart);
+  return `
+  <div class="head"><div><h1>${t('Statistiques')}</h1><p class="sub">${state.statMode === 'annuel' ? t('Vue annuelle') : t('Vue mensuelle — {y}', { y: state.statAnnee })}</p></div>
+  <div class="btns"><button class="btn pri" onclick="formRapport()">📄 ${t('Rapport pour le comptable')}</button></div></div>
+  <div class="bar"><div class="chips">${[['mensuel', 'Mensuel'], ['annuel', 'Annuel']].map(([k, l]) => `<button class="chip ${state.statMode === k ? 'on' : ''}" onclick="state.statMode='${k}';render()">${t(l)}</button>`).join('')}</div>
+  ${state.statMode === 'mensuel' ? `<select style="width:auto" onchange="state.statAnnee=this.value;render()">${ans.map(y => `<option ${y === state.statAnnee ? 'selected' : ''}>${y}</option>`).join('')}</select>` : ''}</div>
+  <div class="grid stats">
+    <div class="stat"><div class="l">${t('Consommation')}</div><div class="v">${idxf(tot.conso)}<small style="font-size:14px;font-weight:500"> ${M3()}</small></div><div class="d">${state.statMode === 'annuel' ? t('toutes années') : state.statAnnee}</div></div>
+    <div class="stat"><div class="l">${t('Facturé')}</div><div class="v">${fmt3(tot.fact)}</div><div class="d">${esc(dev())}</div></div>
+    <div class="stat ok"><div class="l">${t('Encaissé')}</div><div class="v">${fmt3(tot.enc)}</div><div class="d">${esc(dev())}</div></div>
+    <div class="stat bad"><div class="l">${t('Dette résiduelle actuelle')}</div><div class="v">${fmt3(detteAct)}</div><div class="d">${esc(dev())}</div></div>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="chips" style="margin-bottom:10px">${Object.entries(METRIQUES).map(([k, [l]]) => `<button class="chip ${met === k ? 'on' : ''}" onclick="state.statMetrique='${k}';render()">${t(l)}</button>`).join('')}</div>
+    ${chartPeriodes(rows, met)}
+  </div>
+  <div class="tw"><table><thead><tr><th>${t('Période')}</th><th class="n">${t('Consommation')}</th><th class="n">${t('Factures')}</th><th class="n">${t('Facturé')}</th><th class="n">${t('Encaissé')}</th><th class="n">${t('Dette résiduelle (fin de période)')}</th></tr></thead><tbody>
+  ${rows.map(r => `<tr><td>${esc(r.label)}</td><td class="n">${m3(r.conso)}</td><td class="n">${r.nb}</td><td class="n">${fmt3(r.fact)}</td><td class="n">${fmt3(r.enc)}</td><td class="n" style="${r.dette > 0 ? 'color:var(--bad)' : ''}">${fmt3(r.dette)}</td></tr>`).join('')}
+  </tbody><tfoot><tr><td>${t('Total')}</td><td class="n">${m3(tot.conso)}</td><td class="n">${rows.reduce((x, r) => x + r.nb, 0)}</td><td class="n">${fmt3(tot.fact)}</td><td class="n">${fmt3(tot.enc)}</td><td class="n">${fmt3(detteAct)}</td></tr></tfoot></table></div>`;
+}
+function chartPeriodes(rows, met){
+  const W = 760, H = 230, L = 56, R = 12, T = 18, B = 34; const vals = rows.map(r => r[met]);
+  const raw = Math.max(1, ...vals) * 1.1; const pw = Math.pow(10, Math.floor(Math.log10(raw / 4))); const stp = [1, 2, 2.5, 5, 10].map(x => x * pw).find(x => x * 4 >= raw) || pw * 10; const max = stp * 4;
+  const step = (W - L - R) / rows.length, bw = Math.min(40, step * .58); const y = v => T + (H - T - B) * (1 - v / max);
+  let g = ''; for (let i = 0; i <= 4; i++) { const v = stp * i; g += `<line class="grid-l" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v >= 1000 ? (v / 1000).toLocaleString('fr-FR') + 'k' : v.toLocaleString('fr-FR')}</text>`; }
+  const fmtv = METRIQUES[met][1];
+  const bars = rows.map((r, i) => { const v = r[met], x = L + step * i + (step - bw) / 2, yy = y(v), h = Math.max(0, H - B - yy), rr = Math.min(4, bw / 2, h);
+    const d = h > 0 ? `M${x},${H - B} V${yy + rr} Q${x},${yy} ${x + rr},${yy} H${x + bw - rr} Q${x + bw},${yy} ${x + bw},${yy + rr} V${H - B} Z` : '';
+    const lab = state.statMode === 'annuel' ? r.label : String(i + 1).padStart(2, '0');
+    return `<path class="bar-r ${met}" d="${d}"/><rect x="${L + step * i}" y="${T}" width="${step}" height="${H - T - B}" fill="transparent" data-tip="${esc(r.label + ' : ' + fmtv(v))}"/><text x="${x + bw / 2}" y="${H - B + 16}" text-anchor="middle">${lab}</text>`; }).join('');
+  return `<svg class="chart" dir="ltr" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t(METRIQUES[met][0])}">${g}${bars}</svg>`;
+}
+
 /* ================= ABONNÉS ================= */
+function paiementAb(a){ const sd = soldeAb(a.id); const fs = facturesDe(a.id); if (!fs.length) return 'aucune'; if (sd <= 0) return 'payee'; return situationAb(a); }
 function viewAbonnes(){
   const q = state.abQ.toLowerCase(); const fl = feuilles();
-  let list = [...db.abonnes].sort((a, b) => a.numero - b.numero);
+  const tous = [...db.abonnes].sort((a, b) => a.numero - b.numero);
+  const cntU = { tous: tous.length, actif: tous.filter(a => a.statut !== 'bloque').length, inactif: tous.filter(a => a.statut === 'bloque').length };
+  const cntP = { tous: tous.length, dette: 0, payee: 0, partielle: 0, impayee: 0 };
+  tous.forEach(a => { const p = paiementAb(a); if (cntP[p] != null) cntP[p]++; if (soldeAb(a.id) > 0) cntP.dette++; });
+  let list = tous;
   if (state.abFeuille !== 'toutes') list = list.filter(a => String(a.feuille) === state.abFeuille);
-  if (q) list = list.filter(a => (fullName(a) + ' ' + a.numero + ' ' + (a.tel || '') + ' ' + (a.compteur || '') + ' ' + (a.adresse || '')).toLowerCase().includes(q));
+  if (state.abUt !== 'tous') list = list.filter(a => state.abUt === 'inactif' ? a.statut === 'bloque' : a.statut !== 'bloque');
+  if (state.abPay !== 'tous') list = list.filter(a => state.abPay === 'dette' ? soldeAb(a.id) > 0 : paiementAb(a) === state.abPay);
+  if (q) list = list.filter(a => (fullName(a) + ' ' + a.numero + ' ' + (a.tel || '') + ' ' + (a.compteur || '')).toLowerCase().includes(q));
+  const totDette = r3(list.reduce((x, a) => x + soldeAb(a.id), 0));
   keepFocus('#ab-q');
+  const chip = (st, k, l, c) => `<button class="chip ${state[st] === k ? 'on' : ''}" onclick="state.${st}='${k}';render()">${t(l)}<span class="c">${c}</span></button>`;
   return `
   <div class="head"><div><h1>${t('Abonnés')}</h1><p class="sub">${t('{n} abonné(s) enregistré(s)', { n: db.abonnes.length })}</p></div>
   <div class="btns"><button class="btn" onclick="exporterCSVAbonnes()">${t('Exporter (CSV)')}</button><button class="btn pri" onclick="formAbonne()">+ ${t('Nouvel abonné')}</button></div></div>
-  <div class="bar">${fl.length ? `<select style="width:auto" onchange="state.abFeuille=this.value;render()"><option value="toutes">${t('Toutes les feuilles')}</option>${fl.map(x => `<option value="${x}" ${state.abFeuille === String(x) ? 'selected' : ''}>${t('Feuille')} ${x}</option>`).join('')}</select>` : ''}
-  <input type="text" class="search" id="ab-q" placeholder="${t('Nom, numéro, téléphone, compteur…')}" value="${esc(state.abQ)}" oninput="state.abQ=this.value;render()"></div>
-  <div class="tw"><table><thead><tr><th>${t('N°')}</th><th>${t('Nom et prénom')}</th>${fl.length ? `<th>${t('Feuille')}</th>` : ''}<th>${t('Téléphone')}</th><th>${t('Compteur / Lieu')}</th><th class="n">${t('Index actuel')}</th><th>${t('Compte')}</th><th class="n">${t('Reste dû')}</th><th></th></tr></thead><tbody>
-  ${list.map(a => `<tr><td class="num">${pad(a.numero)}</td><td><button class="link" onclick="go('fiche','${a.id}')">${nameCell(a)}</button></td>${fl.length ? `<td class="num">${esc(a.feuille ?? '')}</td>` : ''}
-    <td dir="ltr" style="text-align:start">${esc(a.tel) || '<span class="num">—</span>'}</td><td>${esc(a.compteur || '')}${a.compteur && a.adresse ? ' · ' : ''}<span class="num">${esc(a.adresse || '')}</span></td>
-    <td class="n">${sansIndex(a) ? `<span class="badge b-mute">${t('à saisir')}</span>` : idxf(dernierIndex(a))}</td><td>${badgeCompte(a)}</td><td class="n">${fmt3(soldeAb(a.id))}</td>
-    <td class="act"><button class="btn sm" onclick="formAbonne('${a.id}')">${t('Modifier')}</button> ${a.statut === 'bloque' ? `<button class="btn sm ok" onclick="formDeblocage('${a.id}')">${t('Débloquer')}</button>` : `<button class="btn sm danger" onclick="formBlocage('${a.id}')">${t('Bloquer')}</button>`}</td></tr>`).join('') || `<tr><td colspan="9" class="empty">${db.abonnes.length ? t('Aucun résultat.') : t('Aucun abonné pour le moment.')}</td></tr>`}
-  </tbody></table></div>`;
+  <div class="filtres card">
+    <input type="text" class="search" id="ab-q" placeholder="${t('Rechercher par nom ou numéro…')}" value="${esc(state.abQ)}" oninput="state.abQ=this.value;render()">
+    <div class="frow"><span class="flab">${t('Abonnement')}</span><div class="chips">${chip('abUt', 'tous', 'Tous', cntU.tous)}${chip('abUt', 'actif', 'Actifs', cntU.actif)}${chip('abUt', 'inactif', 'Inactifs', cntU.inactif)}</div></div>
+    <div class="frow"><span class="flab">${t('Paiements')}</span><div class="chips">${chip('abPay', 'tous', 'Tous', cntP.tous)}${chip('abPay', 'dette', 'Avec dette', cntP.dette)}${chip('abPay', 'payee', 'À jour', cntP.payee)}${chip('abPay', 'partielle', 'Partiellement payé', cntP.partielle)}${chip('abPay', 'impayee', 'Non payé', cntP.impayee)}</div></div>
+    ${fl.length ? `<div class="frow"><span class="flab">${t('Feuille')}</span><select style="width:auto" onchange="state.abFeuille=this.value;render()"><option value="toutes">${t('Toutes les feuilles')}</option>${fl.map(x => `<option value="${x}" ${state.abFeuille === String(x) ? 'selected' : ''}>${t('Feuille')} ${x}</option>`).join('')}</select></div>` : ''}
+  </div>
+  <div class="resume-liste"><span>${t('{n} abonné(s) affiché(s)', { n: list.length })}</span><span>${t('Dette totale')} : <b style="color:${totDette > 0 ? 'var(--bad)' : 'var(--ok)'}">${money(totDette)}</b></span></div>
+  <div class="abgrid">${list.map(carteAbonne).join('') || `<div class="card empty">${db.abonnes.length ? t('Aucun résultat.') : t('Aucun abonné pour le moment.')}</div>`}</div>`;
+}
+function carteAbonne(a){
+  const fs = facturesDe(a.id).filter(f => !estReprise(f)); const last = fs[fs.length - 1]; const sd = soldeAb(a.id); const actif = a.statut !== 'bloque';
+  return `<div class="abcard ${actif ? '' : 'inactif'}">
+    <div class="ab-h"><div class="ab-nom" onclick="go('fiche','${a.id}')"><b><bdi>${esc(fullName(a))}</bdi></b><span class="num">${t('N°')} ${pad(a.numero)}${a.feuille ? ' · ' + t('Feuille') + ' ' + esc(a.feuille) : ''}</span></div>
+      <span class="badge ${actif ? 'b-ok' : 'b-block'}">${actif ? t('Actif') : t('Inactif')}</span></div>
+    <div class="ab-lect">
+      <div><span>${t('Dernier index')}</span><b>${sansIndex(a) ? '—' : idxf(dernierIndex(a))}</b></div>
+      <div><span>${t('Dernier relevé')}</span><b>${fdate(dateDernierReleve(a))}</b></div>
+      <div><span>${t('Dernière conso.')}</span><b>${last ? m3(last.consommation) : '—'}</b></div>
+    </div>
+    <div class="ab-pay ${sd > 0 ? 'dette' : 'ok'}">${sd > 0 ? `<span>${t('Dette résiduelle')}</span><b>${money(sd)}</b>` : `<span>${facturesDe(a.id).length ? t('Payé — à jour') : t('Aucune facture')}</span><b>✔</b>`}</div>
+    <div class="ab-act">
+      <button class="btn sm" onclick="go('fiche','${a.id}')">${t('Fiche')}</button>
+      ${sd > 0 ? `<button class="btn sm ok" onclick="formEncaissement('${a.id}')">${t('Encaisser')}</button>` : ''}
+      <button class="btn sm ${actif ? 'danger' : 'ok'}" onclick="basculerAbonnement('${a.id}')">${actif ? t('Désactiver') : t('Réactiver')}</button>
+    </div></div>`;
 }
 function formAbonne(id){
   const a = id ? getAb(id) : null; const aFact = a ? facturesDe(a.id).length > 0 : false;
@@ -892,32 +1016,36 @@ function supprimerAbonne(id){
 }
 
 /* ---------- blocage ---------- */
-const MOTIFS = ['Impayés', 'Fraude / branchement illicite', "Demande de l'abonné", 'Travaux / panne', 'Autre'];
+const MOTIFS = ['Pas encore de relevé', 'Impayés', 'Fraude / branchement illicite', "Demande de l'abonné", 'Travaux / panne', 'Autre'];
 function formBlocage(id){
   const a = getAb(id);
-  openModal(`<div class="mh"><h2>${t("Bloquer l'abonné")}</h2><button class="x" onclick="closeModal()">×</button></div>
+  openModal(`<div class="mh"><h2>${t("Désactiver l'abonnement")}</h2><button class="x" onclick="closeModal()">×</button></div>
   <div class="mb"><p style="margin-top:0"><b>${esc(fullName(a))}</b> <span class="num">${numAb(a)}</span> · ${t('Reste dû')} : <b style="color:var(--bad)">${money(soldeAb(id))}</b></p>
-  <div class="note">${t("Le blocage est temporaire : l'abonné reste dans le registre avec tout son historique et peut être débloqué à tout moment.")}</div>
+  <div class="note">${t("L'abonnement inactif reste dans le registre avec tout son historique et peut être réactivé à tout moment.")}</div>
   <div class="row2"><label class="f"><span>${t('Motif')}</span><select id="b-motif">${MOTIFS.map(m => `<option value="${esc(m)}">${t(m)}</option>`).join('')}</select></label>
   <label class="f"><span>${t('Date')}</span><input type="date" id="b-date" value="${today()}"></label></div>
   <label class="f"><span>${t('Commentaire')}</span><textarea id="b-note" rows="2" dir="auto"></textarea></label></div>
-  <div class="mf"><button class="btn" onclick="closeModal()">${t('Annuler')}</button><button class="btn danger" onclick="bloquer('${id}')">${t('Confirmer le blocage')}</button></div>`);
+  <div class="mf"><button class="btn" onclick="closeModal()">${t('Annuler')}</button><button class="btn danger" onclick="bloquer('${id}')">${t('Confirmer la désactivation')}</button></div>`);
 }
+function reactiverSiSansReleve(a, date){
+  if (a.statut === 'bloque' && a.blocage && a.blocage.motif === 'Pas encore de relevé') { const ev = { action: 'deblocage', date, motif: '', note: t('Premier relevé') }; a.statut = 'actif'; a.blocage = null; a.historiqueBlocage.push(ev); }
+}
+function basculerAbonnement(id){ const a = getAb(id); a.statut === 'bloque' ? formDeblocage(id) : formBlocage(id); }
 function bloquer(id){
   const a = getAb(id); const ev = { action: 'blocage', date: $('#b-date').value || today(), motif: $('#b-motif').value, note: $('#b-note').value.trim() };
-  a.statut = 'bloque'; a.blocage = ev; a.historiqueBlocage.push(ev); save(); closeModal(); render(); toast(t('Abonné bloqué.'));
+  a.statut = 'bloque'; a.blocage = ev; a.historiqueBlocage.push(ev); save(); closeModal(); render(); toast(t('Abonnement désactivé.'));
 }
 function formDeblocage(id){
   const a = getAb(id); const rd = soldeAb(id);
-  openModal(`<div class="mh"><h2>${t("Débloquer l'abonné")}</h2><button class="x" onclick="closeModal()">×</button></div>
-  <div class="mb"><p style="margin-top:0"><b>${esc(fullName(a))}</b> — ${t('bloqué depuis le {d}', { d: fdate(a.blocage?.date) })} (${t(a.blocage?.motif || '')}).</p>
+  openModal(`<div class="mh"><h2>${t("Réactiver l'abonnement")}</h2><button class="x" onclick="closeModal()">×</button></div>
+  <div class="mb"><p style="margin-top:0"><b>${esc(fullName(a))}</b> — ${t('inactif depuis le {d}', { d: fdate(a.blocage?.date) })} (${t(a.blocage?.motif || '')}).</p>
   ${rd > 0 ? `<div class="alert warn">${t('Reste dû')} : <b>${money(rd)}</b>. ${t('Vous pouvez débloquer quand même (ex. accord de paiement).')}</div>` : ''}
   <div class="row2"><label class="f"><span>${t('Date')}</span><input type="date" id="d-date" value="${today()}"></label><label class="f"><span>${t('Commentaire')}</span><input type="text" id="d-note" dir="auto"></label></div></div>
-  <div class="mf"><button class="btn" onclick="closeModal()">${t('Annuler')}</button><button class="btn pri" onclick="debloquer('${id}')">${t('Débloquer')}</button></div>`);
+  <div class="mf"><button class="btn" onclick="closeModal()">${t('Annuler')}</button><button class="btn pri" onclick="debloquer('${id}')">${t('Réactiver')}</button></div>`);
 }
 function debloquer(id){
   const a = getAb(id); const ev = { action: 'deblocage', date: $('#d-date').value || today(), motif: '', note: $('#d-note').value.trim() };
-  a.statut = 'actif'; a.blocage = null; a.historiqueBlocage.push(ev); save(); closeModal(); render(); toast(t('Abonné débloqué.'));
+  a.statut = 'actif'; a.blocage = null; a.historiqueBlocage.push(ev); save(); closeModal(); render(); toast(t('Abonnement réactivé.'));
 }
 
 /* ================= FICHE ABONNÉ ================= */
@@ -929,14 +1057,14 @@ function viewFiche(){
   return `
   <div class="head"><button class="btn sm" onclick="go('abonnes')">${LANG === 'ar' ? '→' : '←'} ${t('Abonnés')}</button>
   <div class="btns"><button class="btn" onclick="imprimerFiche('${a.id}')">🖨 ${t('Imprimer la fiche')}</button><button class="btn" onclick="formAbonne('${a.id}')">${t('Modifier')}</button>
-  ${a.statut === 'bloque' ? `<button class="btn ok" onclick="formDeblocage('${a.id}')">${t('Débloquer')}</button>` : `<button class="btn danger" onclick="formBlocage('${a.id}')">${t('Bloquer')}</button>`}
+  ${a.statut === 'bloque' ? `<button class="btn ok" onclick="formDeblocage('${a.id}')">${t('Réactiver')}</button>` : `<button class="btn danger" onclick="formBlocage('${a.id}')">${t('Désactiver')}</button>`}
   <button class="btn pri" onclick="formReleveUnique('${a.id}')">+ ${sansIndex(a) ? t("Saisir l'index initial") : t('Nouveau relevé')}</button></div></div>
   <div class="card" style="margin-bottom:14px">
     <div class="fiche-h"><div style="display:flex;gap:14px;align-items:center"><div class="avatar">${esc(initials(a))}</div>
       <div><div class="num">${t('Abonné')} ${numAb(a)}${a.feuille ? ' · ' + t('Feuille') + ' ' + esc(a.feuille) : ''}</div><h1 style="margin:2px 0"><bdi>${esc(fullName(a))}</bdi></h1><div class="btns">${badgeCompte(a)} ${badgeSit(a)}</div></div></div>
       <div style="text-align:end"><div class="num">${t('Reste dû')}</div><div style="font-size:26px;font-weight:700;color:${sd > 0 ? 'var(--bad)' : 'var(--ok)'}">${money(sd)}</div>
       ${sd > 0 ? `<button class="btn sm ok" onclick="formEncaissement('${a.id}')">${t('Encaisser un paiement')}</button>` : ''}</div></div>
-    ${a.statut === 'bloque' ? `<div class="alert" style="margin:14px 0 0;background:var(--blockbg);border-color:#d6cdee;color:var(--block)">${t('Compte bloqué depuis le {d}', { d: fdate(a.blocage?.date) })} — ${t(a.blocage?.motif || '')}${a.blocage?.note ? ' · ' + esc(a.blocage.note) : ''}</div>` : ''}
+    ${a.statut === 'bloque' ? `<div class="alert" style="margin:14px 0 0;background:var(--blockbg);border-color:#d6cdee;color:var(--block)">${t('Abonnement inactif depuis le {d}', { d: fdate(a.blocage?.date) })} — ${t(a.blocage?.motif || '')}${a.blocage?.note ? ' · ' + esc(a.blocage.note) : ''}</div>` : ''}
     <div class="kv">
       <div><span>${t('Téléphone')}</span><b dir="ltr">${esc(a.tel) || '—'}</b></div><div><span>${t('N° de compteur')}</span><b>${esc(a.compteur) || '—'}</b></div>
       <div><span>${t('Lieu / parcelle')}</span><b>${esc(a.adresse) || '—'}</b></div>
@@ -955,8 +1083,8 @@ function viewFiche(){
   <div><h2>${t('Paiements')}</h2><div class="tw"><table><thead><tr><th>${t('Date')}</th><th>${t('Facture')}</th><th>${t('Mode')}</th><th class="n">${t('Montant')}</th></tr></thead><tbody>
   ${pays.map(p => `<tr><td>${fdate(p.date)}</td><td class="num">${esc(p.f.numero)}</td><td>${t(p.mode)}${p.note ? ' <span class="num">· ' + esc(p.note) + '</span>' : ''}</td><td class="n">${money(p.montant)}</td></tr>`).join('') || `<tr><td colspan="4" class="empty">${t('Aucun paiement.')}</td></tr>`}
   </tbody></table></div></div>
-  <div><h2>${t('Historique des blocages')}</h2><div class="tw"><table><thead><tr><th>${t('Date')}</th><th>${t('Action')}</th><th>${t('Motif / commentaire')}</th></tr></thead><tbody>
-  ${[...a.historiqueBlocage].reverse().map(h => `<tr><td>${fdate(h.date)}</td><td>${h.action === 'blocage' ? `<span class="badge b-block">${t('Blocage')}</span>` : `<span class="badge b-ok">${t('Déblocage')}</span>`}</td><td>${t(h.motif || '')}${h.note ? ' <span class="num">· ' + esc(h.note) + '</span>' : ''}</td></tr>`).join('') || `<tr><td colspan="3" class="empty">${t('Aucun blocage.')}</td></tr>`}
+  <div><h2>${t('Historique des activations')}</h2><div class="tw"><table><thead><tr><th>${t('Date')}</th><th>${t('Action')}</th><th>${t('Motif / commentaire')}</th></tr></thead><tbody>
+  ${[...a.historiqueBlocage].reverse().map(h => `<tr><td>${fdate(h.date)}</td><td>${h.action === 'blocage' ? `<span class="badge b-block">${t('Désactivation')}</span>` : `<span class="badge b-ok">${t('Réactivation')}</span>`}</td><td>${t(h.motif || '')}${h.note ? ' <span class="num">· ' + esc(h.note) + '</span>' : ''}</td></tr>`).join('') || `<tr><td colspan="3" class="empty">${t('Aucune désactivation.')}</td></tr>`}
   </tbody></table></div></div></div>`;
 }
 function factureRow(f, fiche){
@@ -993,6 +1121,7 @@ function relevesListe(){
   const q = state.relQ.toLowerCase();
   let list = [...db.abonnes].sort((a, b) => a.numero - b.numero);
   if (state.relFeuille !== 'toutes') list = list.filter(a => String(a.feuille) === state.relFeuille);
+  if (state.relUt !== 'tous') list = list.filter(a => state.relUt === 'inactif' ? a.statut === 'bloque' : a.statut !== 'bloque');
   if (q) list = list.filter(a => (fullName(a) + ' ' + a.numero).toLowerCase().includes(q));
   return list;
 }
@@ -1014,6 +1143,7 @@ function viewReleves(){
   </div></div>
   ${state.lastGenerated.length ? `<div class="note">✔ ${t('{n} facture(s) générée(s).', { n: state.lastGenerated.length })} <button class="btn sm" onclick="imprimerFactures(state.lastGenerated)">🖨 ${t('Imprimer ces factures')}</button> <button class="btn sm" onclick="state.lastGenerated=[];render()">${t('Fermer')}</button></div>` : ''}
   <div class="bar">${fl.length ? `<select style="width:auto" onchange="state.relFeuille=this.value;render()"><option value="toutes">${t('Toutes les feuilles')}</option>${fl.map(x => `<option value="${x}" ${state.relFeuille === String(x) ? 'selected' : ''}>${t('Feuille')} ${x}</option>`).join('')}</select>` : ''}
+  <select style="width:auto" onchange="state.relUt=this.value;state.relPos=0;render()">${[['actif', 'Abonnements actifs'], ['inactif', 'Abonnements inactifs'], ['tous', 'Tous les abonnements']].map(([k, l]) => `<option value="${k}" ${state.relUt === k ? 'selected' : ''}>${t(l)}</option>`).join('')}</select>
   <div class="chips">${[['tournee', 'Un par un'], ['liste', 'Liste']].map(([k, l]) => `<button class="chip ${state.relMode === k ? 'on' : ''}" onclick="state.relMode='${k}';render()">${t(l)}</button>`).join('')}</div>
   ${state.relMode === 'liste' ? `<input type="text" class="search" id="r-q" placeholder="${t('Rechercher un abonné…')}" value="${esc(state.relQ)}" oninput="state.relQ=this.value;render()">` : ''}
   <span class="num" id="r-count"></span></div>
@@ -1101,7 +1231,7 @@ function genererFactures(){
   if (fac.some(id => (dateDernierReleve(getAb(id)) || '') > date)) return toast(t('La date du relevé est antérieure au dernier relevé de certains abonnés.'));
   for (const id of fac) { const a = getAb(id); if (parseNum(state.relSaisie[id]) < dernierIndex(a)) return toast(t("Le nouvel index est inférieur à l'ancien") + ' : ' + fullName(a)); }
   const gen = [];
-  ini.forEach(id => { const a = getAb(id); a.indexInitial = r3(parseNum(state.relSaisie[id])); a.dateInitial = date; });
+  ini.forEach(id => { const a = getAb(id); a.indexInitial = r3(parseNum(state.relSaisie[id])); a.dateInitial = date; reactiverSiSansReleve(a, date); });
   try { fac.forEach(id => gen.push(creerFacture(getAb(id), parseNum(state.relSaisie[id]), date, per).id)); } catch(e){ return toast(e.message); }
   ids.forEach(id => delete state.relSaisie[id]); state.relPos = 0; sauverBrouillon();
   save(); state.lastGenerated = gen; render(); toast(t('{f} facture(s) générée(s), {i} index initial(aux) enregistré(s).', { f: gen.length, i: ini.length }));
@@ -1126,7 +1256,7 @@ function majUnique(id){
 function releveUnique(id){
   const a = getAb(id); const v = parseNum($('#u-idx').value), date = $('#u-date').value || today();
   if (isNaN(v) || v < 0) return toast(t('Index invalide.'));
-  if (sansIndex(a)) { a.indexInitial = r3(v); a.dateInitial = date; save(); closeModal(); render(); return toast(t('Index initial enregistré.')); }
+  if (sansIndex(a)) { a.indexInitial = r3(v); a.dateInitial = date; reactiverSiSansReleve(a, date); save(); closeModal(); render(); return toast(t('Index initial enregistré.')); }
   const per = $('#u-per').value.trim(); if (!per) return toast(t('Indiquez la période facturée.'));
   if ((dateDernierReleve(a) || '') > date) return toast(t('La date du relevé est antérieure au dernier relevé de certains abonnés.'));
   if (facturesDe(id).some(f => f.periode.trim().toLowerCase() === per.toLowerCase()) && !confirm(t('Une facture existe déjà pour cette période. Continuer ?'))) return;
@@ -1254,7 +1384,18 @@ function enTete(titre, sous, no){
     <div><div class="nm">${esc(LANG === 'ar' ? s.nomAr : s.nom)}</div><div class="nm2" dir="${LANG === 'ar' ? 'ltr' : 'rtl'}">${esc(LANG === 'ar' ? s.nom : s.nomAr)}</div><div class="ad">${esc(s.adresse)}${s.tel ? ' · ' + t('Tél.') + ' <span dir="ltr">' + esc(s.tel) + '</span>' : ''}</div></div></div>
     <div class="ttl"><div class="t1">${titre}</div>${sous ? `<div class="t2">${sous}</div>` : ''}<div class="no">${no}</div></div></div>`;
 }
+const estReprise = f => f.type === 'reprise';
+function repriseHTML(f){
+  const a = getAb(f.abonneId); const k = statutF(f);
+  return `<div class="fact">${enTete(t('RELEVÉ DE DETTE'), t('Dette antérieure'), esc(f.numero))}
+  <div class="meta"><div class="box"><div class="lb">${t('Abonné')}</div><div class="who"><bdi>${esc(fullName(a))}</bdi></div><div class="sm">${t('Abonné')} ${numAb(a)}</div></div>
+  <div class="box"><div class="dl"><span>${t('Date')}</span><b>${fdate(f.dateReleve)}</b><span>${t('Index à la reprise')}</span><b>${idxf(f.nouvelIndex)}</b></div></div></div>
+  <p class="msg">${t("Dette antérieure reprise de l'ancien registre au {d}.", { d: '<b>' + fdate(f.dateReleve) + '</b>' })}</p>
+  <table class="tot" style="max-width:300px;margin-inline-start:auto"><tr><td>${t('Montant')}</td><td>${fmt3(f.montant)}</td></tr>${paye(f) > 0 ? `<tr><td>${t('Déjà payé')}</td><td>− ${fmt3(paye(f))}</td></tr>` : ''}<tr class="big"><td>${t('Reste dû')}</td><td>${money(reste(f))}</td></tr></table>
+  <div class="stamp ${STATUT[k][1]}">${stL(k)}</div></div>`;
+}
 function factureHTML(f){
+  if (estReprise(f)) return repriseHTML(f);
   const s = db.settings, a = getAb(f.abonneId); const tr = f.tarif?.tranches || tranchesTriees(); const mode = f.tarif?.mode || s.mode;
   const k = statutF(f); const prec = facturesPrecedentesOuvertes(f); const anterieur = r3(prec.reduce((x, y) => x + reste(y), 0));
   const used = new Set(f.detail.map(l => l.trancheIdx));
@@ -1281,7 +1422,7 @@ function factureHTML(f){
       ${anterieur > 0 ? `<p>${t('Les paiements sont imputés en priorité sur la dette la plus ancienne.')}</p>` : ''}
       <p>${t("Merci de régler votre facture avant le {d} auprès du bureau du groupement. Tout retard de paiement peut entraîner la suspension de l'alimentation en eau.", { d: '<b>' + fdate(f.echeance) + '</b>' })}</p>
       <div class="stamp ${STATUT[k][1]}">${anterieur > 0 ? t('Mois') + ' : ' : ''}${stL(k)}</div>
-      ${a.statut === 'bloque' ? `<div class="blk">⚠ ${t('Compte actuellement bloqué — régularisation requise.')}</div>` : ''}</div>
+      ${a.statut === 'bloque' ? `<div class="blk">⚠ ${t('Abonnement actuellement inactif.')}</div>` : ''}</div>
     <table class="tot">
       <tr><td>${t('Facture du mois')}</td><td>${fmt3(f.montant)}</td></tr>
       ${anterieur > 0 ? `<tr><td>${t('Dette résiduelle reportée')}</td><td>${fmt3(anterieur)}</td></tr><tr class="sep"><td><b>${t('Total dû')}</b></td><td><b>${fmt3(total)}</b></td></tr>` : ''}
@@ -1297,20 +1438,133 @@ function factureHTML(f){
   <div class="foot">${esc(LANG === 'ar' ? s.nomAr : s.nom)} — ${t('document généré le {d}', { d: fdate(today()) })}</div>
   </div>`;
 }
+/* ================= RAPPORT POUR LE COMPTABLE ================= */
+const finMois = (y, m) => ymd(new Date(+y, +m, 0));
+function formRapport(){
+  const ans = periodesStats(); const d = new Date(); const y0 = String(d.getFullYear()), m0 = d.getMonth() + 1;
+  openModal(`<div class="mh"><h2>📄 ${t('Rapport pour le comptable')}</h2><button class="x" onclick="closeModal()">×</button></div>
+  <div class="mb">
+    <p class="hint" style="margin-top:0">${t('Résumé de la période : consommation par tranche, prix unitaires, montants facturés, encaissements et dette résiduelle.')}</p>
+    <label class="f"><span>${t('Période')}</span><select id="rp-type" onchange="majFormRapport()"><option value="mois">${t('Un mois')}</option><option value="annee">${t('Une année')}</option><option value="libre">${t('Période libre (du … au …)')}</option></select></label>
+    <div class="row2" id="rp-mois"><label class="f"><span>${t('Mois')}</span><select id="rp-m">${MOIS[LANG].map((m, i) => `<option value="${i + 1}" ${i + 1 === m0 ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
+      <label class="f"><span>${t('Année')}</span><select id="rp-y">${ans.map(y => `<option ${y === y0 ? 'selected' : ''}>${y}</option>`).join('')}</select></label></div>
+    <div class="row2" id="rp-libre" style="display:none"><label class="f"><span>${t('Du')}</span><input type="date" id="rp-du" value="${y0}-01-01"></label><label class="f"><span>${t('Au')}</span><input type="date" id="rp-au" value="${today()}"></label></div>
+    <label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="rp-det" checked style="width:auto"> <span style="margin:0">${t('Ajouter en annexe le détail par abonné')}</span></label>
+  </div>
+  <div class="mf"><button class="btn" onclick="closeModal()">${t('Annuler')}</button><button class="btn pri" onclick="genererRapport()">${t('Générer le rapport')}</button></div>`);
+}
+function majFormRapport(){ const v = $('#rp-type').value; $('#rp-mois').style.display = v === 'libre' ? 'none' : ''; $('#rp-m').closest('label').style.display = v === 'mois' ? '' : 'none'; $('#rp-libre').style.display = v === 'libre' ? '' : 'none'; }
+function periodeRapport(){
+  const v = $('#rp-type').value, y = $('#rp-y').value, m = +$('#rp-m').value;
+  if (v === 'mois') return { deb: `${y}-${String(m).padStart(2, '0')}-01`, fin: finMois(y, m), label: MOIS[LANG][m - 1] + ' ' + y };
+  if (v === 'annee') return { deb: `${y}-01-01`, fin: `${y}-12-31`, label: t('Année {y}', { y }) };
+  const deb = $('#rp-du').value, fin = $('#rp-au').value; if (!deb || !fin || deb > fin) return null;
+  return { deb, fin, label: t('Du {a} au {b}', { a: fdate(deb), b: fdate(fin) }) };
+}
+function calcRapport(deb, fin){
+  const fs = db.factures; const pays = fs.flatMap(f => f.paiements.map(p => ({ ...p, f })));
+  const fr = fs.filter(f => !estReprise(f) && f.dateReleve >= deb && f.dateReleve <= fin);
+  const tr = {};
+  fr.forEach(f => { const trs = f.tarif?.tranches || tranchesTriees();
+    f.detail.forEach(l => { const k = l.trancheIdx + '|' + l.prix; const x = tr[k] ||= { idx: l.trancheIdx, label: trancheLabel(trs[l.trancheIdx] || trs[trs.length - 1], l.trancheIdx, trs), prix: l.prix, n: 0, vol: 0, mt: 0 };
+      x.n++; x.vol = r3(x.vol + l.qte); x.mt = r3(x.mt + l.montant); }); });
+  const tranches = Object.values(tr).sort((a, b) => a.idx - b.idx || a.prix - b.prix);
+  const somme = (l, g) => r3(l.reduce((x, e) => x + g(e), 0));
+  const redevance = somme(fr, f => f.redevance || 0), facture = somme(fr, f => f.montant), volume = somme(fr, f => f.consommation);
+  const ouverture = r3(somme(fs.filter(f => f.dateReleve < deb), f => f.montant) - somme(pays.filter(p => p.date < deb), p => p.montant));
+  const reprises = somme(fs.filter(f => estReprise(f) && f.dateReleve >= deb && f.dateReleve <= fin), f => f.montant);
+  const pp = pays.filter(p => p.date >= deb && p.date <= fin);
+  const enc = somme(pp, p => p.montant), encPeriode = somme(pp.filter(p => !estReprise(p.f) && p.f.dateReleve >= deb && p.f.dateReleve <= fin), p => p.montant);
+  const aRecouvrer = r3(ouverture + reprises + facture), cloture = r3(aRecouvrer - enc);
+  const st = { payee: 0, partielle: 0, impayee: 0 }; fr.forEach(f => st[statutF(f)]++);
+  const detail = db.abonnes.slice().sort((a, b) => a.numero - b.numero).map(a => {
+    const fa = fs.filter(f => f.abonneId === a.id); const fp = fa.filter(f => fr.includes(f));
+    const pa = pays.filter(p => p.f.abonneId === a.id);
+    const solde = r3(somme(fa.filter(f => f.dateReleve <= fin), f => f.montant) - somme(pa.filter(p => p.date <= fin), p => p.montant));
+    return { a, conso: somme(fp, f => f.consommation), fact: somme(fp, f => f.montant), paye: somme(pa.filter(p => p.date >= deb && p.date <= fin), p => p.montant), solde };
+  }).filter(x => x.conso || x.fact || x.paye || x.solde);
+  return { deb, fin, tranches, redevance, facture, volume, ouverture, reprises, enc, encPeriode, encArr: r3(enc - encPeriode), aRecouvrer, cloture, nbF: fr.length, st,
+    nbAb: new Set(fr.map(f => f.abonneId)).size, actifs: db.abonnes.filter(a => a.statut !== 'bloque').length, inactifs: db.abonnes.filter(a => a.statut === 'bloque').length, detail };
+}
+function rapportHTML(per, r, avecDetail){
+  const pc = r.aRecouvrer > 0 ? Math.round(r.enc / r.aRecouvrer * 1000) / 10 : 0;
+  const ligne = (l, v, cls) => `<tr class="${cls || ''}"><td>${l}</td><td class="n">${v}</td></tr>`;
+  return `<div class="pg"><div class="fact rapport">
+  ${enTete(t('RAPPORT DE GESTION'), t("Eau potable — consommation, facturation et recouvrement"), bdi(per.label))}
+  <div class="rp-per">${t('Période du {a} au {b}', { a: '<b>' + fdate(r.deb) + '</b>', b: '<b>' + fdate(r.fin) + '</b>' })} · ${t('Édité le {d}', { d: fdate(today()) })}</div>
+  <div class="rp-kpi">
+    <div><span>${t('Consommation totale')}</span><b>${m3(r.volume)}</b></div>
+    <div><span>${t('Total facturé')}</span><b>${money(r.facture)}</b></div>
+    <div><span>${t('Total encaissé')}</span><b>${money(r.enc)}</b></div>
+    <div class="neg"><span>${t('Dette résiduelle')}</span><b>${money(r.cloture)}</b></div>
+  </div>
+  <h3 class="h3p">1. ${t('Consommation et facturation par tranche')}</h3>
+  <table class="tr"><thead><tr><th>${t('Tranche de consommation')}</th><th class="n">${t('Prix unitaire')} (${esc(dev())}/${M3()})</th><th class="n">${t('Factures')}</th><th class="n">${t('Volume')} (${M3()})</th><th class="n">${t('Montant')} (${esc(dev())})</th></tr></thead><tbody>
+  ${r.tranches.map(x => `<tr><td>${x.label}</td><td class="n">${fmt3(x.prix)}</td><td class="n">${x.n}</td><td class="n">${idxf(x.vol)}</td><td class="n">${fmt3(x.mt)}</td></tr>`).join('') || `<tr><td colspan="5">${t('Aucune facture sur la période.')}</td></tr>`}
+  ${r.redevance ? `<tr><td>${t('Redevance fixe')}</td><td></td><td class="n">${r.nbF}</td><td></td><td class="n">${fmt3(r.redevance)}</td></tr>` : ''}
+  <tr class="rp-tot"><td>${t('Total')}</td><td></td><td class="n">${r.nbF}</td><td class="n">${idxf(r.volume)}</td><td class="n">${fmt3(r.facture)}</td></tr></tbody></table>
+  <div class="rule">${db.settings.mode === 'global' ? t('Tarification par palier : lorsque la consommation dépasse le seuil, la totalité du volume est facturée au prix supérieur.') : t('Tarification progressive : chaque tranche de volume est facturée à son prix.')}</div>
+  <h3 class="h3p">2. ${t('Situation financière')}</h3>
+  <table class="tr rp-fin"><tbody>
+    ${ligne(t('Dette résiduelle au début de la période ({d})', { d: fdate(r.deb) }), fmt3(r.ouverture))}
+    ${r.reprises ? ligne('+ ' + t("Dettes reprises de l'ancien registre"), fmt3(r.reprises)) : ''}
+    ${ligne('+ ' + t('Montant facturé sur la période'), fmt3(r.facture))}
+    ${ligne('= ' + t('Total à recouvrer'), fmt3(r.aRecouvrer), 'rp-sub')}
+    ${ligne('− ' + t('Encaissements de la période'), fmt3(r.enc))}
+    ${ligne('&nbsp;&nbsp;&nbsp;' + t('dont factures de la période'), fmt3(r.encPeriode), 'rp-dont')}
+    ${ligne('&nbsp;&nbsp;&nbsp;' + t('dont dettes antérieures'), fmt3(r.encArr), 'rp-dont')}
+    ${ligne('= ' + t('Dette résiduelle à la fin de la période ({d})', { d: fdate(r.fin) }), money(r.cloture), 'rp-big')}
+    ${ligne(t('Taux de recouvrement'), pc.toLocaleString('fr-FR') + ' %')}
+  </tbody></table>
+  <h3 class="h3p">3. ${t('Indicateurs')}</h3>
+  <table class="tr rp-fin"><tbody>
+    ${ligne(t('Abonnés enregistrés'), db.abonnes.length + ` (${t('{a} actifs · {b} inactifs', { a: r.actifs, b: r.inactifs })})`)}
+    ${ligne(t('Abonnés facturés sur la période'), r.nbAb)}
+    ${ligne(t('Factures émises'), r.nbF)}
+    ${ligne(t('Factures payées / partiellement payées / non payées'), `${r.st.payee} / ${r.st.partielle} / ${r.st.impayee}`)}
+    ${ligne(t('Consommation moyenne par facture'), r.nbF ? m3(r3(r.volume / r.nbF)) : '—')}
+  </tbody></table>
+  <div class="sign rp-sign"><div>${t('Le Président du GDA')}</div><div>${t('Le Trésorier')}</div><div>${t('Le Comptable')}</div></div>
+  <div class="foot">${esc(LANG === 'ar' ? db.settings.nomAr : db.settings.nom)} — ${t('document généré le {d}', { d: fdate(today()) })}</div>
+  </div></div>
+  ${avecDetail && r.detail.length ? `<div class="pg"><div class="fact rapport">${enTete(t('ANNEXE'), t('Détail par abonné'), bdi(per.label))}
+  <table class="tr rp-det"><thead><tr><th>${t('N°')}</th><th>${t('Nom et prénom')}</th><th class="n">${t('Conso.')} (${M3()})</th><th class="n">${t('Facturé')}</th><th class="n">${t('Payé')}</th><th class="n">${t('Dette résiduelle')}</th></tr></thead><tbody>
+  ${r.detail.map(x => `<tr><td>${pad(x.a.numero)}</td><td><bdi>${esc(fullName(x.a))}</bdi>${x.a.statut === 'bloque' ? ' <small>(' + t('Inactif') + ')</small>' : ''}</td><td class="n">${idxf(x.conso)}</td><td class="n">${fmt3(x.fact)}</td><td class="n">${fmt3(x.paye)}</td><td class="n">${fmt3(x.solde)}</td></tr>`).join('')}
+  <tr class="rp-tot"><td></td><td>${t('Total')} (${r.detail.length})</td><td class="n">${idxf(r3(r.detail.reduce((s, x) => s + x.conso, 0)))}</td><td class="n">${fmt3(r.detail.reduce((s, x) => s + x.fact, 0))}</td><td class="n">${fmt3(r.detail.reduce((s, x) => s + x.paye, 0))}</td><td class="n">${fmt3(r.detail.reduce((s, x) => s + x.solde, 0))}</td></tr>
+  </tbody></table></div></div>` : ''}`;
+}
+let _rapport = null;
+function genererRapport(){
+  const per = periodeRapport(); if (!per) return toast(t('Période invalide.'));
+  const r = calcRapport(per.deb, per.fin); const det = $('#rp-det').checked; _rapport = { per, r, det };
+  openModal(`<div class="mh"><h2>📄 ${bdi(per.label)}</h2><button class="x" onclick="closeModal()">×</button></div>
+  <div class="mb"><div class="preview">${rapportHTML(per, r, det)}</div></div>
+  <div class="mf"><button class="btn" onclick="formRapport()">${t('Changer la période')}</button><button class="btn" onclick="exporterCSVRapport()">${t('Exporter (CSV)')}</button><button class="btn pri" onclick="imprimer(rapportHTML(_rapport.per,_rapport.r,_rapport.det))">🖨 ${t('Imprimer / PDF')}</button></div>`, true);
+}
+function exporterCSVRapport(){
+  const { per, r } = _rapport; const L = [[t('Rapport pour le comptable'), per.label], [t('Du'), r.deb, t('Au'), r.fin], [],
+    [t('Tranche de consommation'), t('Prix unitaire'), t('Factures'), t('Volume'), t('Montant')], ...r.tranches.map(x => [x.label.replace(/<[^>]+>/g, ''), csvNum(x.prix), x.n, csvNum(x.vol), csvNum(x.mt)]),
+    ...(r.redevance ? [[t('Redevance fixe'), '', r.nbF, '', csvNum(r.redevance)]] : []), [t('Total'), '', r.nbF, csvNum(r.volume), csvNum(r.facture)], [],
+    [t('Dette résiduelle au début de la période ({d})', { d: fdate(r.deb) }), csvNum(r.ouverture)], [t("Dettes reprises de l'ancien registre"), csvNum(r.reprises)], [t('Montant facturé sur la période'), csvNum(r.facture)],
+    [t('Total à recouvrer'), csvNum(r.aRecouvrer)], [t('Encaissements de la période'), csvNum(r.enc)], [t('dont factures de la période'), csvNum(r.encPeriode)], [t('dont dettes antérieures'), csvNum(r.encArr)],
+    [t('Dette résiduelle à la fin de la période ({d})', { d: fdate(r.fin) }), csvNum(r.cloture)], [],
+    ['N°', t('Nom et prénom'), t('Consommation'), t('Facturé'), t('Payé'), t('Dette résiduelle')], ...r.detail.map(x => [x.a.numero, fullName(x.a), csvNum(x.conso), csvNum(x.fact), csvNum(x.paye), csvNum(x.solde)])];
+  download('rapport-gda-' + r.deb + '_' + r.fin + '.csv', '﻿' + L.map(l => l.map(csvCell).join(';')).join('\n'), 'text/csv;charset=utf-8');
+}
 function imprimer(html){ $('#print-area').innerHTML = html; setTimeout(() => window.print(), 60); }
 function imprimerFactures(ids){ if (ids && ids.length) imprimer(ids.map(id => `<div class="pg">${factureHTML(getF(id))}</div>`).join('')); }
 function imprimerFiche(id){
   const a = getAb(id), fs = facturesDe(id);
   const pays = fs.flatMap(f => f.paiements.map(p => ({ ...p, f }))).sort((x, y) => x.date.localeCompare(y.date));
   imprimer(`<div class="fact pfiche">${enTete(t('FICHE ABONNÉ'), '', numAb(a))}
-  <div class="meta"><div class="box"><div class="lb">${t('Abonné')}</div><div class="who"><bdi>${esc(fullName(a))}</bdi></div><div class="sm">${esc(a.adresse || '')}${a.tel ? ' · ' + t('Tél.') + ' ' + esc(a.tel) : ''}</div><div class="sm">${t('Compteur')} : ${esc(a.compteur || '—')} · ${t('Compte')} : ${a.statut === 'bloque' ? t('Bloqué') : t('Actif')}</div></div>
+  <div class="meta"><div class="box"><div class="lb">${t('Abonné')}</div><div class="who"><bdi>${esc(fullName(a))}</bdi></div><div class="sm">${esc(a.adresse || '')}${a.tel ? ' · ' + t('Tél.') + ' ' + esc(a.tel) : ''}</div><div class="sm">${t('Compteur')} : ${esc(a.compteur || '—')} · ${t('Abonnement')} : ${a.statut === 'bloque' ? t('Inactif') : t('Actif')}</div></div>
   <div class="box"><div class="dl"><span>${t('Index initial')}</span><b>${sansIndex(a) ? '—' : idxf(a.indexInitial) + ' (' + fdate(a.dateInitial) + ')'}</b><span>${t('Index actuel')}</span><b>${idxf(dernierIndex(a))}</b><span>${t('Total facturé')}</span><b>${money(fs.reduce((x, f) => x + f.montant, 0))}</b><span>${t('Reste dû')}</span><b style="color:#b3261e">${money(soldeAb(id))}</b></div></div></div>
   <table class="tr"><thead><tr><th>${t('Facture')}</th><th>${t('Période')}</th><th class="n">${t('Index')}</th><th class="n">${t('Conso.')} (${M3()})</th><th class="n">${t('Montant')}</th><th class="n">${t('Payé')}</th><th>${t('Statut')}</th></tr></thead><tbody>
   ${fs.map(f => `<tr><td>${esc(f.numero)}</td><td>${bdi(f.periode)}</td><td class="n" dir="ltr">${idxf(f.ancienIndex)} → ${idxf(f.nouvelIndex)}</td><td class="n">${idxf(f.consommation)}</td><td class="n">${fmt3(f.montant)}</td><td class="n">${fmt3(paye(f))}</td><td>${stL(statutF(f))}</td></tr>`).join('') || `<tr><td colspan="7">${t('Aucune facture.')}</td></tr>`}</tbody></table>
   <h3 class="h3p">${t('Paiements')}</h3>
   <table class="tr"><thead><tr><th>${t('Date')}</th><th>${t('Facture')}</th><th>${t('Mode')}</th><th class="n">${t('Montant')}</th></tr></thead><tbody>
   ${pays.map(p => `<tr><td>${fdate(p.date)}</td><td>${esc(p.f.numero)}</td><td>${t(p.mode)}</td><td class="n">${money(p.montant)}</td></tr>`).join('') || `<tr><td colspan="4">${t('Aucun paiement.')}</td></tr>`}</tbody></table>
-  ${a.historiqueBlocage.length ? `<h3 class="h3p">${t('Historique des blocages')}</h3><table class="tr"><tbody>${a.historiqueBlocage.map(h => `<tr><td>${fdate(h.date)}</td><td>${h.action === 'blocage' ? t('Blocage') : t('Déblocage')}</td><td>${t(h.motif || '')} ${esc(h.note || '')}</td></tr>`).join('')}</tbody></table>` : ''}
+  ${a.historiqueBlocage.length ? `<h3 class="h3p">${t('Historique des activations')}</h3><table class="tr"><tbody>${a.historiqueBlocage.map(h => `<tr><td>${fdate(h.date)}</td><td>${h.action === 'blocage' ? t('Désactivation') : t('Réactivation')}</td><td>${t(h.motif || '')} ${esc(h.note || '')}</td></tr>`).join('')}</tbody></table>` : ''}
   <div class="foot">${t('document généré le {d}', { d: fdate(today()) })}</div></div>`);
 }
 function imprimerFeuilleReleve(){
@@ -1318,7 +1572,7 @@ function imprimerFeuilleReleve(){
   list.forEach(a => { const k = a.feuille ?? '—'; (parF[k] ||= []).push(a); });
   imprimer(Object.entries(parF).map(([fe, abs]) => `<div class="pg"><div class="fact pfiche">${enTete(t('FEUILLE DE RELEVÉ'), esc(state.relPeriode || ''), fe !== '—' ? t('Feuille') + ' ' + fe : '')}
   <table class="tr releve"><thead><tr><th>${t('N°')}</th><th>${t('Nom et prénom')}</th><th class="n">${t('Ancien index')}</th><th class="n">${t('Nouvel index')}</th><th class="n">${t('Consommation')}</th><th class="n">${t('Dette résiduelle')}</th><th>${t('Observations')}</th></tr></thead><tbody>
-  ${abs.map(a => `<tr><td>${pad(a.numero)}</td><td dir="auto">${esc(fullName(a))}${a.statut === 'bloque' ? ' <b>(' + t('Bloqué') + ')</b>' : ''}</td><td class="n">${sansIndex(a) ? '' : idxf(dernierIndex(a))}</td><td></td><td></td><td class="n">${soldeAb(a.id) > 0 ? fmt3(soldeAb(a.id)) : ''}</td><td></td></tr>`).join('')}
+  ${abs.map(a => `<tr><td>${pad(a.numero)}</td><td dir="auto">${esc(fullName(a))}${a.statut === 'bloque' ? ' <b>(' + t('Inactif') + ')</b>' : ''}</td><td class="n">${sansIndex(a) ? '' : idxf(dernierIndex(a))}</td><td></td><td></td><td class="n">${soldeAb(a.id) > 0 ? fmt3(soldeAb(a.id)) : ''}</td><td></td></tr>`).join('')}
   </tbody></table><div class="sign"><div>${t('Releveur : nom et signature')}</div><div>${t('Date')} : ____ / ____ / ________</div></div></div></div>`).join(''));
 }
 
@@ -1334,7 +1588,7 @@ function viewParametres(){
     <label class="f"><span>${t('Nom officiel (français)')}</span><input type="text" id="s-nom" dir="ltr" value="${esc(s.nom)}"></label>
     <label class="f"><span>${t('Nom officiel (arabe)')}</span><input type="text" id="s-nomar" dir="rtl" value="${esc(s.nomAr)}"></label>
     <div class="row2"><label class="f"><span>${t('Adresse')}</span><input type="text" id="s-adr" value="${esc(s.adresse)}"></label><label class="f"><span>${t('Téléphone')}</span><input type="tel" id="s-tel" dir="ltr" value="${esc(s.tel)}"></label></div>
-    <label class="f"><span>${t('Suggérer le blocage à partir de (factures en retard)')}</span><input type="number" min="1" id="s-seuil" value="${s.seuilBlocage}"></label>
+    <label class="f"><span>${t('Suggérer la désactivation à partir de (factures en retard)')}</span><input type="number" min="1" id="s-seuil" value="${s.seuilBlocage}"></label>
     <button class="btn pri" onclick="enregistrerGroupement()">${t('Enregistrer')}</button>
   </div>
   <div class="card"><h2>${t("Tarifs de l'eau")}</h2>
@@ -1412,9 +1666,9 @@ function importer(){
 const csvCell = v => { const s = String(v ?? ''); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
 const csvNum = n => n == null ? '' : String(r3(n)).replace('.', ',');
 function exporterCSVAbonnes(){
-  const rows = [['N°', t('Nom et prénom'), t('Feuille'), t('Téléphone'), t('N° de compteur'), t('Lieu / parcelle'), t('Compte'), t('Index initial'), t("Date de l'index initial"), t('Index actuel'), t('Total facturé'), t('Total payé'), t('Reste dû'), t('Situation')]];
+  const rows = [['N°', t('Nom et prénom'), t('Feuille'), t('Téléphone'), t('N° de compteur'), t('Lieu / parcelle'), t('Abonnement'), t('Index initial'), t("Date de l'index initial"), t('Index actuel'), t('Total facturé'), t('Total payé'), t('Reste dû'), t('Situation')]];
   [...db.abonnes].sort((a, b) => a.numero - b.numero).forEach(a => { const fs = facturesDe(a.id);
-    rows.push([a.numero, a.nom, a.feuille ?? '', a.tel, a.compteur, a.adresse, a.statut === 'bloque' ? t('Bloqué') : t('Actif'), csvNum(a.indexInitial), a.dateInitial || '', csvNum(dernierIndex(a)), csvNum(fs.reduce((s, f) => s + f.montant, 0)), csvNum(fs.reduce((s, f) => s + paye(f), 0)), csvNum(soldeAb(a.id)), t(SIT[situationAb(a)][0])]); });
+    rows.push([a.numero, a.nom, a.feuille ?? '', a.tel, a.compteur, a.adresse, a.statut === 'bloque' ? t('Inactif') : t('Actif'), csvNum(a.indexInitial), a.dateInitial || '', csvNum(dernierIndex(a)), csvNum(fs.reduce((s, f) => s + f.montant, 0)), csvNum(fs.reduce((s, f) => s + paye(f), 0)), csvNum(soldeAb(a.id)), t(SIT[situationAb(a)][0])]); });
   download('abonnes-' + today() + '.csv', '﻿' + rows.map(r => r.map(csvCell).join(';')).join('\n'), 'text/csv;charset=utf-8');
 }
 function exporterCSVFactures(){
